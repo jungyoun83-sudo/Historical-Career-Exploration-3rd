@@ -1,0 +1,7578 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>역나와 함께하는 역사 진로 탐색 — 3학년</title>
+<style>
+/* ── 기본 변수 ── */
+:root{
+  --primary:#7C6EAF;--primary-d:#5a4e80;
+  --accent:#FF9F43;--accent2:#2ED1A4;
+  --bg:#F5F4FC;--surface:#fff;--border:#E0DFF0;
+  --text:#2d2d2d;--muted:#888;
+  --bot-bg:#F0EEF9;--user-bg:#7C6EAF;
+  --radius:16px;--radius-sm:10px;
+  --shadow:0 2px 12px rgba(0,0,0,.08);
+  /* 계열별 색 */
+  --c-인문사회:#5B78C4;--c-자연과학:#2E9E6B;--c-공학기술:#E07B2A;
+  --c-예체능:#C44A8E;--c-교육사회:#2BAAB1;--c-의학:#D44B4B;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Apple SD Gothic Neo','맑은 고딕','Malgun Gothic',sans-serif;
+     background:var(--bg);color:var(--text);height:100dvh;overflow:hidden;}
+
+/* ── 레이아웃 ── */
+.app-shell{display:flex;height:100dvh;max-width:1100px;margin:0 auto;}
+
+/* ── 왼쪽 단계 패널 ── */
+.steps-panel{width:200px;background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;padding:24px 0;overflow-y:auto;flex-shrink:0;}
+.sp-logo{font-size:2rem;text-align:center;margin-bottom:4px;}
+.sp-title{font-size:.75rem;font-weight:700;color:var(--muted);text-align:center;
+  letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px;}
+.step-item{display:flex;align-items:center;gap:10px;padding:11px 18px;
+  border-left:3px solid transparent;transition:.2s;}
+.step-item .si-icon{font-size:1.2rem;flex-shrink:0;}
+.step-item .si-label{font-size:.82rem;color:var(--muted);font-weight:500;}
+.step-item.done{border-left-color:var(--accent2);}
+.step-item.done .si-icon::after{content:'✓';font-size:.65rem;color:var(--accent2);
+  vertical-align:super;margin-left:1px;}
+.step-item.done .si-label{color:var(--accent2);}
+.step-item.active{border-left-color:var(--primary);background:#F0EEF9;}
+.step-item.active .si-label{color:var(--primary);font-weight:700;}
+.sp-readiness{margin:auto 0 0;padding:16px;}
+.sp-readiness-title{font-size:.7rem;font-weight:700;color:var(--muted);
+  text-transform:uppercase;margin-bottom:8px;letter-spacing:.06em;}
+.sp-bar-row{display:flex;align-items:center;gap:6px;margin-bottom:5px;}
+.sp-bar-label{font-size:.68rem;color:var(--text);width:46px;flex-shrink:0;text-align:right;}
+.sp-bar{flex:1;height:7px;background:#E8E6F4;border-radius:4px;overflow:hidden;}
+.sp-bar-fill{height:100%;border-radius:4px;background:var(--primary);transition:width .6s;}
+
+/* ── 중앙 채팅 패널 ── */
+.chat-panel{flex:1;display:flex;flex-direction:column;min-width:0;position:relative;}
+.top{background:var(--primary);color:#fff;padding:14px 20px;flex-shrink:0;
+  box-shadow:0 2px 8px rgba(124,110,175,.25);}
+.top h1{font-size:1rem;font-weight:700;letter-spacing:-.01em;}
+.chat-window{flex:1;overflow-y:auto;padding:20px 16px;display:flex;flex-direction:column;gap:14px;}
+
+/* 스크롤 버튼 */
+#newMsgBtn{position:absolute;bottom:100px;left:50%;transform:translateX(-50%);
+  background:var(--primary);color:#fff;border:none;border-radius:20px;
+  padding:7px 16px;font-size:.8rem;cursor:pointer;box-shadow:var(--shadow);
+  display:none;z-index:10;}
+
+/* ── 말풍선 ── */
+.bubble{max-width:78%;word-break:break-word;line-height:1.55;font-size:.92rem;}
+.bubble.bot{align-self:flex-start;background:var(--bot-bg);
+  border-radius:4px var(--radius) var(--radius) var(--radius);padding:11px 14px;}
+.bubble.user{align-self:flex-end;background:var(--user-bg);color:#fff;
+  border-radius:var(--radius) 4px var(--radius) var(--radius);padding:11px 14px;}
+.bubble.wide{max-width:95%;}
+.bot-row{display:flex;align-items:flex-start;gap:8px;}
+.bot-avatar{width:32px;height:32px;border-radius:50%;background:var(--primary);
+  font-size:1.1rem;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;color:#fff;}
+
+/* ── 빠른 응답 버튼 ── */
+.quick-replies{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;margin-left:40px;}
+.qr-btn{padding:7px 14px;border-radius:20px;border:2px solid var(--primary);
+  background:#fff;color:var(--primary);font-size:.84rem;cursor:pointer;
+  transition:.15s;font-weight:600;}
+.qr-btn:hover{background:var(--primary);color:#fff;}
+.qr-btn.ghost{border-color:var(--muted);color:var(--muted);}
+.qr-btn.ghost:hover{background:var(--muted);color:#fff;}
+
+/* ── 학번 입력 바 ── */
+.sid-input{display:flex;gap:8px;align-items:center;padding:14px 16px;
+  background:var(--surface);border-top:1px solid var(--border);flex-shrink:0;}
+.sid-input select,.sid-input input{padding:8px 10px;border-radius:var(--radius-sm);
+  border:1.5px solid var(--border);font-size:.88rem;background:#fff;}
+.sid-input input{width:70px;}
+.sid-input button{padding:9px 18px;background:var(--primary);color:#fff;
+  border:none;border-radius:var(--radius-sm);font-size:.88rem;font-weight:700;cursor:pointer;}
+
+/* ── 텍스트 입력 바 ── */
+.chat-inputbar{display:flex;gap:8px;padding:14px 16px;
+  background:var(--surface);border-top:1px solid var(--border);flex-shrink:0;}
+.chat-inputbar textarea{flex:1;padding:9px 12px;border-radius:var(--radius-sm);
+  border:1.5px solid var(--border);font-size:.9rem;resize:none;font-family:inherit;}
+.chat-inputbar .send{padding:9px 18px;background:var(--primary);color:#fff;
+  border:none;border-radius:var(--radius-sm);font-size:.88rem;font-weight:700;cursor:pointer;}
+.hidden{display:none!important;}
+
+/* ── 계열 결과 카드 ── */
+.result-card{background:var(--surface);border-radius:var(--radius);
+  border:1px solid var(--border);padding:16px;max-width:92%;box-shadow:var(--shadow);}
+.rc-title{font-size:.8rem;font-weight:700;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;}
+.rank-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.rank-badge{padding:5px 12px;border-radius:20px;font-size:.78rem;font-weight:700;color:#fff;}
+.rank-badge.r1{background:var(--primary);font-size:.85rem;padding:6px 14px;}
+.rank-badge.r2{background:var(--accent2);opacity:.9;}
+.rank-badge.r3{background:var(--muted);}
+.gyeol-section{margin-bottom:12px;}
+.gyeol-section-title{font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:8px;}
+.gyeol-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.gyeol-row-label{font-size:.78rem;width:80px;flex-shrink:0;}
+.gyeol-bar-track{flex:1;height:10px;background:#EEE;border-radius:6px;overflow:hidden;}
+.gyeol-bar-fill{height:100%;border-radius:6px;transition:width .8s;}
+.gyeol-val{font-size:.75rem;font-weight:700;color:var(--muted);width:28px;text-align:right;}
+.readiness-section{border-top:1px solid var(--border);padding-top:12px;margin-top:4px;}
+.readiness-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:.8rem;}
+.readiness-label{width:56px;flex-shrink:0;}
+.readiness-bar{flex:1;height:8px;background:#EEE;border-radius:4px;overflow:hidden;}
+.readiness-fill{height:100%;border-radius:4px;background:var(--primary);}
+.readiness-val{width:24px;text-align:right;font-size:.75rem;font-weight:700;color:var(--primary);}
+.art-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.art-tag{padding:3px 10px;border-radius:12px;background:#F0EEF9;
+  font-size:.75rem;font-weight:600;color:var(--primary);}
+
+/* ── 직업 카드 ── */
+.job-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  max-width:92%;margin-top:4px;}
+.job-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  padding:13px;cursor:pointer;transition:.15s;}
+.job-card:hover{border-color:var(--primary);box-shadow:var(--shadow);}
+.jc-icon{font-size:1.5rem;margin-bottom:6px;}
+.jc-name{font-size:.85rem;font-weight:700;margin-bottom:4px;}
+.jc-desc{font-size:.75rem;color:var(--muted);line-height:1.4;}
+
+/* ── 직업 상세 ── */
+.job-detail{background:var(--surface);border-radius:var(--radius);
+  border:1px solid var(--border);padding:16px;max-width:92%;box-shadow:var(--shadow);}
+.jd-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.jd-icon{font-size:2rem;}
+.jd-name{font-size:1.05rem;font-weight:800;}
+.jd-section{margin-bottom:10px;}
+.jd-section-title{font-size:.73rem;font-weight:700;color:var(--primary);
+  text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px;}
+.jd-section ul{padding-left:16px;}
+.jd-section li{font-size:.82rem;margin-bottom:3px;color:var(--text);}
+.jd-link-box{background:#F0EEF9;border-radius:var(--radius-sm);
+  padding:10px;font-size:.82rem;line-height:1.5;color:var(--primary-d);}
+.jd-activity{background:#FFF8EF;border-radius:var(--radius-sm);
+  padding:10px;font-size:.82rem;line-height:1.5;color:#7B4F10;
+  border-left:3px solid var(--accent);}
+
+/* ── 전시 기획서 ── */
+.exhibit-card{background:var(--surface);border-radius:var(--radius);
+  border:1px solid var(--border);padding:18px;max-width:92%;box-shadow:var(--shadow);}
+.ec-header{text-align:center;border-bottom:2px solid var(--primary);
+  padding-bottom:12px;margin-bottom:14px;}
+.ec-header-title{font-size:1.15rem;font-weight:800;color:var(--primary-d);}
+.ec-header-sub{font-size:.8rem;color:var(--muted);margin-top:4px;}
+.ec-field{margin-bottom:12px;}
+.ec-field-label{font-size:.72rem;font-weight:700;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
+.ec-field-value{font-size:.9rem;line-height:1.55;color:var(--text);}
+.ec-sections{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:4px;}
+.ec-section-box{border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  padding:10px;background:#F8F7FC;}
+.ec-section-num{font-size:.7rem;font-weight:700;color:var(--primary);margin-bottom:3px;}
+.ec-section-text{font-size:.82rem;line-height:1.4;}
+.print-btn{display:block;margin-top:14px;padding:10px;background:var(--primary);
+  color:#fff;border:none;border-radius:var(--radius-sm);font-size:.88rem;
+  font-weight:700;cursor:pointer;width:100%;text-align:center;}
+
+/* ── 반응형 ── */
+@media(max-width:700px){
+  .steps-panel{display:none;}
+  .job-cards{grid-template-columns:1fr;}
+}
+
+/* ── 인쇄 ── */
+@media print{
+  body>*{display:none!important;}
+  #printArea{display:block!important;}
+  .print-only{display:block;}
+}
+#printArea{display:none;}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- ── 왼쪽 단계 패널 ── -->
+  <aside class="steps-panel" id="stepsPanel">
+    <div class="sp-logo">🧭</div>
+    <div class="sp-title">진행 단계</div>
+    <div id="stepsList"></div>
+    <div class="sp-readiness hidden" id="spReadiness">
+      <div class="sp-readiness-title">진로 준비도</div>
+      <div id="spReadinessBars"></div>
+    </div>
+  </aside>
+
+  <!-- ── 중앙 채팅 패널 ── -->
+  <main class="chat-panel">
+    <header class="top">
+      <h1>🧭 역나와 함께하는 역사 진로 탐색 — 3학년</h1>
+    </header>
+    <button id="newMsgBtn" onclick="scrollToBottom()">역나 메시지 보기 ↓</button>
+    <div class="chat-window" id="chatWindow"></div>
+
+    <!-- 학번 입력 바 -->
+    <div class="sid-input hidden" id="sidBar">
+      <select id="sidClass">
+        <option value="01">1반</option><option value="02">2반</option>
+        <option value="03">3반</option><option value="04">4반</option>
+        <option value="05">5반</option><option value="06">6반</option>
+        <option value="07">7반</option><option value="08">8반</option>
+        <option value="09">9반</option><option value="10">10반</option>
+        <option value="11">11반</option><option value="12">12반</option>
+      </select>
+      <input type="number" id="sidNum" min="1" max="45" placeholder="번호">
+      <button onclick="onSidSubmit()">확인</button>
+    </div>
+
+    <!-- 텍스트 입력 바 -->
+    <div class="chat-inputbar hidden" id="textInputBar">
+      <textarea id="userInput" placeholder="이곳에 입력해 보세요..." rows="2"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();onSend();}"></textarea>
+      <button class="send" onclick="onSend()">전송</button>
+    </div>
+  </main>
+</div>
+<div id="printArea"></div>
+
+<script>
+/* ================================================================
+   학생 데이터 (PDF추출스크립트_3학년.py 실행 후 학생데이터_3학년.js 내용으로 교체)
+================================================================ */
+const STUDENT_DATA_3 = [
+  {
+    "id": "3-01-01",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "언어·문학",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 58,
+      "사회과학": 63,
+      "교육": 79,
+      "생활과학": 62,
+      "건설": 44,
+      "재료": 41,
+      "기계": 43,
+      "미술": 60,
+      "음악": 80,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-02",
+    "rank1": "예체능",
+    "rank2": "인문사회",
+    "rank3": "교육·사회",
+    "rank1_sub": "무용·체육",
+    "rank2_sub": "언어·문학",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 58,
+      "사회과학": 54,
+      "교육": 62,
+      "생활과학": 53,
+      "건설": 27,
+      "재료": 25,
+      "기계": 31,
+      "미술": 40,
+      "음악": 60,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "무무용용",
+      "체체육육",
+      "방방송송··연연예예"
+    ]
+  },
+  {
+    "id": "3-01-03",
+    "rank1": "공학·기술",
+    "rank2": "인문사회",
+    "rank3": "교육·사회",
+    "rank1_sub": "전기·전자·컴퓨터",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 61,
+      "사회과학": 67,
+      "교육": 67,
+      "생활과학": 63,
+      "건설": 61,
+      "재료": 63,
+      "기계": 56,
+      "미술": 100,
+      "음악": 80,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-04",
+    "rank1": "자연과학",
+    "rank2": "자연과학",
+    "rank3": "공학·기술",
+    "rank1_sub": "화학·생명과학·환경",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "기계",
+    "scores": {
+      "인문학": 32,
+      "사회과학": 38,
+      "교육": 63,
+      "생활과학": 68,
+      "건설": 51,
+      "재료": 66,
+      "기계": 67,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-05",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "법학·행정",
+    "scores": {
+      "인문학": 61,
+      "사회과학": 72,
+      "교육": 84,
+      "생활과학": 63,
+      "건설": 36,
+      "재료": 30,
+      "기계": 26,
+      "미술": 60,
+      "음악": 20,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-06",
+    "rank1": "교육·사회",
+    "rank2": "자연과학",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "경영·경제",
+    "scores": {
+      "인문학": 55,
+      "사회과학": 54,
+      "교육": 70,
+      "생활과학": 61,
+      "건설": 29,
+      "재료": 27,
+      "기계": 30,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-07",
+    "rank1": "인문사회",
+    "rank2": "교육·사회",
+    "rank3": "인문사회",
+    "rank1_sub": "언어·문학",
+    "rank2_sub": "교육",
+    "rank3_sub": "인문학",
+    "scores": {
+      "인문학": 83,
+      "사회과학": 76,
+      "교육": 84,
+      "생활과학": 60,
+      "건설": 34,
+      "재료": 23,
+      "기계": 28,
+      "미술": 100,
+      "음악": 80,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-08",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "공학·기술",
+    "rank1_sub": "경영·경제",
+    "rank2_sub": "법학·행정",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 69,
+      "사회과학": 71,
+      "교육": 59,
+      "생활과학": 65,
+      "건설": 65,
+      "재료": 58,
+      "기계": 59,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-09",
+    "rank1": "자연과학",
+    "rank2": "교육·사회",
+    "rank3": "의학",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "교육",
+    "rank3_sub": "간호·보건·약학",
+    "scores": {
+      "인문학": 60,
+      "사회과학": 49,
+      "교육": 70,
+      "생활과학": 76,
+      "건설": 25,
+      "재료": 26,
+      "기계": 25,
+      "미술": 80,
+      "음악": 20,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-10",
+    "rank1": "의학",
+    "rank2": "의학",
+    "rank3": "자연과학",
+    "rank1_sub": "의료·의료예과",
+    "rank2_sub": "간호·보건·약학",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 40,
+      "사회과학": 47,
+      "교육": 54,
+      "생활과학": 59,
+      "건설": 41,
+      "재료": 44,
+      "기계": 46,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-11",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "경영·경제",
+    "rank2_sub": "언어·문학",
+    "rank3_sub": "법학·행정",
+    "scores": {
+      "인문학": 71,
+      "사회과학": 74,
+      "교육": 54,
+      "생활과학": 64,
+      "건설": 42,
+      "재료": 62,
+      "기계": 54,
+      "미술": 100,
+      "음악": 100,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-12",
+    "rank1": "예체능",
+    "rank2": "교육·사회",
+    "rank3": "인문사회",
+    "rank1_sub": "무용·체육",
+    "rank2_sub": "교육",
+    "rank3_sub": "인문학",
+    "scores": {
+      "인문학": 68,
+      "사회과학": 54,
+      "교육": 74,
+      "생활과학": 64,
+      "건설": 46,
+      "재료": 56,
+      "기계": 47,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "체체육육",
+      "게게임임"
+    ]
+  },
+  {
+    "id": "3-01-13",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "인문사회",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "기계",
+    "rank3_sub": "인문학",
+    "scores": {
+      "인문학": 51,
+      "사회과학": 49,
+      "교육": 32,
+      "생활과학": 45,
+      "건설": 45,
+      "재료": 42,
+      "기계": 60,
+      "미술": 20,
+      "음악": 60,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-14",
+    "rank1": "자연과학",
+    "rank2": "자연과학",
+    "rank3": "공학·기술",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "화학·생명과학·환경",
+    "rank3_sub": "전기·전자·컴퓨터",
+    "scores": {
+      "인문학": 36,
+      "사회과학": 30,
+      "교육": 45,
+      "생활과학": 66,
+      "건설": 50,
+      "재료": 55,
+      "기계": 62,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-15",
+    "rank1": "의학",
+    "rank2": "자연과학",
+    "rank3": "공학·기술",
+    "rank1_sub": "간호·보건·약학",
+    "rank2_sub": "수학·물리·천문·지구",
+    "rank3_sub": "화공·고분자·에너지",
+    "scores": {
+      "인문학": 59,
+      "사회과학": 58,
+      "교육": 62,
+      "생활과학": 59,
+      "건설": 56,
+      "재료": 63,
+      "기계": 54,
+      "미술": 100,
+      "음악": 40,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-16",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "기계",
+    "rank2_sub": "전기·전자·컴퓨터",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 35,
+      "사회과학": 43,
+      "교육": 49,
+      "생활과학": 46,
+      "건설": 59,
+      "재료": 67,
+      "기계": 79,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-17",
+    "rank1": "예체능",
+    "rank2": "인문사회",
+    "rank3": "교육·사회",
+    "rank1_sub": "미술",
+    "rank2_sub": "인문학",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 90,
+      "사회과학": 70,
+      "교육": 88,
+      "생활과학": 63,
+      "건설": 27,
+      "재료": 20,
+      "기계": 27,
+      "미술": 80,
+      "음악": 20,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "공공예예"
+    ]
+  },
+  {
+    "id": "3-01-18",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "화공·고분자·에너지",
+    "rank2_sub": "기계",
+    "rank3_sub": "전기·전자·컴퓨터",
+    "scores": {
+      "인문학": 45,
+      "사회과학": 49,
+      "교육": 55,
+      "생활과학": 63,
+      "건설": 64,
+      "재료": 67,
+      "기계": 69,
+      "미술": 80,
+      "음악": 80,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-19",
+    "rank1": "교육·사회",
+    "rank2": "의학",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "의료·의료예과",
+    "rank3_sub": "경영·경제",
+    "scores": {
+      "인문학": 62,
+      "사회과학": 69,
+      "교육": 80,
+      "생활과학": 66,
+      "건설": 57,
+      "재료": 56,
+      "기계": 50,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-20",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "법학·행정",
+    "rank3_sub": "인문학",
+    "scores": {
+      "인문학": 75,
+      "사회과학": 73,
+      "교육": 77,
+      "생활과학": 72,
+      "건설": 49,
+      "재료": 47,
+      "기계": 46,
+      "미술": 60,
+      "음악": 20,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-21",
+    "rank1": "교육·사회",
+    "rank2": "의학",
+    "rank3": "자연과학",
+    "rank1_sub": "교육",
+    "rank2_sub": "간호·보건·약학",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 40,
+      "사회과학": 44,
+      "교육": 67,
+      "생활과학": 57,
+      "건설": 46,
+      "재료": 48,
+      "기계": 49,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-22",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "기계",
+    "rank3_sub": "건설",
+    "scores": {
+      "인문학": 52,
+      "사회과학": 50,
+      "교육": 42,
+      "생활과학": 70,
+      "건설": 72,
+      "재료": 58,
+      "기계": 76,
+      "미술": 40,
+      "음악": 80,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-23",
+    "rank1": "인문사회",
+    "rank2": "자연과학",
+    "rank3": "인문사회",
+    "rank1_sub": "사회과학",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "인문학",
+    "scores": {
+      "인문학": 71,
+      "사회과학": 76,
+      "교육": 50,
+      "생활과학": 73,
+      "건설": 65,
+      "재료": 61,
+      "기계": 59,
+      "미술": 80,
+      "음악": 60,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-24",
+    "rank1": "예체능",
+    "rank2": "교육·사회",
+    "rank3": "인문사회",
+    "rank1_sub": "미술",
+    "rank2_sub": "교육",
+    "rank3_sub": "인문학",
+    "scores": {
+      "인문학": 82,
+      "사회과학": 71,
+      "교육": 84,
+      "생활과학": 67,
+      "건설": 28,
+      "재료": 27,
+      "기계": 32,
+      "미술": 100,
+      "음악": 80,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "디디자자인인"
+    ]
+  },
+  {
+    "id": "3-01-25",
+    "rank1": "교육·사회",
+    "rank2": "의학",
+    "rank3": "의학",
+    "rank1_sub": "교육",
+    "rank2_sub": "의료·의료예과",
+    "rank3_sub": "간호·보건·약학",
+    "scores": {
+      "인문학": 55,
+      "사회과학": 63,
+      "교육": 74,
+      "생활과학": 60,
+      "건설": 59,
+      "재료": 57,
+      "기계": 59,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-26",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "경영·경제",
+    "scores": {
+      "인문학": 58,
+      "사회과학": 66,
+      "교육": 75,
+      "생활과학": 57,
+      "건설": 44,
+      "재료": 44,
+      "기계": 39,
+      "미술": 80,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-27",
+    "rank1": "자연과학",
+    "rank2": "인문사회",
+    "rank3": "공학·기술",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "인문학",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 64,
+      "사회과학": 53,
+      "교육": 58,
+      "생활과학": 65,
+      "건설": 54,
+      "재료": 47,
+      "기계": 54,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-28",
+    "rank1": "자연과학",
+    "rank2": "의학",
+    "rank3": "인문사회",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "의료·의료예과",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 75,
+      "사회과학": 80,
+      "교육": 66,
+      "생활과학": 86,
+      "건설": 74,
+      "재료": 54,
+      "기계": 58,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-01-29",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "인문학",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "언어·문학",
+    "scores": {
+      "인문학": 87,
+      "사회과학": 72,
+      "교육": 67,
+      "생활과학": 47,
+      "건설": 29,
+      "재료": 32,
+      "기계": 42,
+      "미술": 60,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-01",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "의학",
+    "rank1_sub": "교육",
+    "rank2_sub": "법학·행정",
+    "rank3_sub": "의료·의료예과",
+    "scores": {
+      "인문학": 66,
+      "사회과학": 71,
+      "교육": 83,
+      "생활과학": 70,
+      "건설": 41,
+      "재료": 32,
+      "기계": 33,
+      "미술": 20,
+      "음악": 100,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-02",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "건설",
+    "rank2_sub": "교통·수송",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 65,
+      "사회과학": 72,
+      "교육": 42,
+      "생활과학": 65,
+      "건설": 95,
+      "재료": 79,
+      "기계": 79,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-03",
+    "rank1": "예체능",
+    "rank2": "교육·사회",
+    "rank3": "자연과학",
+    "rank1_sub": "음악",
+    "rank2_sub": "교육",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 61,
+      "사회과학": 63,
+      "교육": 74,
+      "생활과학": 73,
+      "건설": 53,
+      "재료": 56,
+      "기계": 56,
+      "미술": 80,
+      "음악": 100,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "작작곡곡",
+      "실실용용음음악악",
+      "음음악악학학"
+    ]
+  },
+  {
+    "id": "3-02-04",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "법학·행정",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "경영·경제",
+    "scores": {
+      "인문학": 67,
+      "사회과학": 78,
+      "교육": 62,
+      "생활과학": 57,
+      "건설": 52,
+      "재료": 52,
+      "기계": 54,
+      "미술": 40,
+      "음악": 20,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-05",
+    "rank1": "공학·기술",
+    "rank2": "교육·사회",
+    "rank3": "자연과학",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "교육",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 63,
+      "사회과학": 68,
+      "교육": 71,
+      "생활과학": 70,
+      "건설": 65,
+      "재료": 66,
+      "기계": 64,
+      "미술": 60,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-06",
+    "rank1": "자연과학",
+    "rank2": "공학·기술",
+    "rank3": "의학",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "교통·수송",
+    "rank3_sub": "의료·의료예과",
+    "scores": {
+      "인문학": 32,
+      "사회과학": 32,
+      "교육": 33,
+      "생활과학": 56,
+      "건설": 49,
+      "재료": 49,
+      "기계": 47,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-07",
+    "rank1": "자연과학",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "수학·물리·천문·지구",
+    "rank2_sub": "기계",
+    "rank3_sub": "기계",
+    "scores": {
+      "인문학": 52,
+      "사회과학": 43,
+      "교육": 42,
+      "생활과학": 58,
+      "건설": 59,
+      "재료": 51,
+      "기계": 62,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-08",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "재료",
+    "rank2_sub": "전기·전자·컴퓨터",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 61,
+      "사회과학": 56,
+      "교육": 49,
+      "생활과학": 69,
+      "건설": 67,
+      "재료": 84,
+      "기계": 73,
+      "미술": 40,
+      "음악": 20,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-09",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "언어·문학",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 64,
+      "사회과학": 66,
+      "교육": 80,
+      "생활과학": 55,
+      "건설": 43,
+      "재료": 40,
+      "기계": 45,
+      "미술": 40,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-10",
+    "rank1": "예체능",
+    "rank2": "교육·사회",
+    "rank3": "인문사회",
+    "rank1_sub": "응용예술",
+    "rank2_sub": "교육",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 57,
+      "사회과학": 60,
+      "교육": 73,
+      "생활과학": 37,
+      "건설": 41,
+      "재료": 35,
+      "기계": 37,
+      "미술": 100,
+      "음악": 40,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "디디자자인인",
+      "만만화화((웹웹툰툰",
+      "애애니니메메이이션션"
+    ]
+  },
+  {
+    "id": "3-02-11",
+    "rank1": "공학·기술",
+    "rank2": "인문사회",
+    "rank3": "공학·기술",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "화공·고분자·에너지",
+    "scores": {
+      "인문학": 70,
+      "사회과학": 75,
+      "교육": 57,
+      "생활과학": 71,
+      "건설": 70,
+      "재료": 71,
+      "기계": 64,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-12",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "전기·전자·컴퓨터",
+    "rank2_sub": "교통·수송",
+    "rank3_sub": "기계",
+    "scores": {
+      "인문학": 47,
+      "사회과학": 52,
+      "교육": 53,
+      "생활과학": 55,
+      "건설": 60,
+      "재료": 56,
+      "기계": 61,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-13",
+    "rank1": "자연과학",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "언어·문학",
+    "scores": {
+      "인문학": 73,
+      "사회과학": 77,
+      "교육": 67,
+      "생활과학": 81,
+      "건설": 61,
+      "재료": 48,
+      "기계": 54,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-14",
+    "rank1": "예체능",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "미술",
+    "rank2_sub": "언어·문학",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 62,
+      "사회과학": 68,
+      "교육": 67,
+      "생활과학": 60,
+      "건설": 28,
+      "재료": 25,
+      "기계": 25,
+      "미술": 80,
+      "음악": 80,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "응응용용미미술술",
+      "연연극극"
+    ]
+  },
+  {
+    "id": "3-02-15",
+    "rank1": "인문사회",
+    "rank2": "교육·사회",
+    "rank3": "인문사회",
+    "rank1_sub": "인문학",
+    "rank2_sub": "교육",
+    "rank3_sub": "언어·문학",
+    "scores": {
+      "인문학": 74,
+      "사회과학": 51,
+      "교육": 67,
+      "생활과학": 49,
+      "건설": 26,
+      "재료": 30,
+      "기계": 26,
+      "미술": 60,
+      "음악": 40,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-17",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "기계",
+    "rank3_sub": "기계",
+    "scores": {
+      "인문학": 54,
+      "사회과학": 57,
+      "교육": 61,
+      "생활과학": 55,
+      "건설": 64,
+      "재료": 62,
+      "기계": 67,
+      "미술": 40,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-18",
+    "rank1": "예체능",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "미술",
+    "rank2_sub": "재료",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 63,
+      "사회과학": 76,
+      "교육": 70,
+      "생활과학": 80,
+      "건설": 73,
+      "재료": 83,
+      "기계": 76,
+      "미술": 100,
+      "음악": 80,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "순순수수미미술술",
+      "응응용용미미술술",
+      "미미술술학학"
+    ]
+  },
+  {
+    "id": "3-02-20",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "전기·전자·컴퓨터",
+    "rank3_sub": "기계",
+    "scores": {
+      "인문학": 37,
+      "사회과학": 42,
+      "교육": 47,
+      "생활과학": 46,
+      "건설": 49,
+      "재료": 48,
+      "기계": 61,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-21",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "사회과학",
+    "rank2_sub": "법학·행정",
+    "rank3_sub": "언어·문학",
+    "scores": {
+      "인문학": 63,
+      "사회과학": 80,
+      "교육": 70,
+      "생활과학": 66,
+      "건설": 47,
+      "재료": 40,
+      "기계": 48,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-22",
+    "rank1": "교육·사회",
+    "rank2": "의학",
+    "rank3": "의학",
+    "rank1_sub": "교육",
+    "rank2_sub": "의료·의료예과",
+    "rank3_sub": "간호·보건·약학",
+    "scores": {
+      "인문학": 59,
+      "사회과학": 62,
+      "교육": 89,
+      "생활과학": 62,
+      "건설": 29,
+      "재료": 30,
+      "기계": 33,
+      "미술": 60,
+      "음악": 100,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-23",
+    "rank1": "교육·사회",
+    "rank2": "의학",
+    "rank3": "자연과학",
+    "rank1_sub": "교육",
+    "rank2_sub": "의료·의료예과",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 44,
+      "사회과학": 47,
+      "교육": 61,
+      "생활과학": 56,
+      "건설": 32,
+      "재료": 32,
+      "기계": 36,
+      "미술": 20,
+      "음악": 80,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-24",
+    "rank1": "자연과학",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "건설",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 55,
+      "사회과학": 63,
+      "교육": 48,
+      "생활과학": 70,
+      "건설": 65,
+      "재료": 59,
+      "기계": 61,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-25",
+    "rank1": "의학",
+    "rank2": "의학",
+    "rank3": "자연과학",
+    "rank1_sub": "의료·의료예과",
+    "rank2_sub": "간호·보건·약학",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 57,
+      "사회과학": 62,
+      "교육": 63,
+      "생활과학": 78,
+      "건설": 57,
+      "재료": 55,
+      "기계": 56,
+      "미술": 60,
+      "음악": 80,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-26",
+    "rank1": "자연과학",
+    "rank2": "공학·기술",
+    "rank3": "자연과학",
+    "rank1_sub": "화학·생명과학·환경",
+    "rank2_sub": "화공·고분자·에너지",
+    "rank3_sub": "수학·물리·천문·지구",
+    "scores": {
+      "인문학": 46,
+      "사회과학": 70,
+      "교육": 52,
+      "생활과학": 69,
+      "건설": 78,
+      "재료": 77,
+      "기계": 63,
+      "미술": 40,
+      "음악": 80,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-27",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "의학",
+    "rank1_sub": "교육",
+    "rank2_sub": "언어·문학",
+    "rank3_sub": "의료·의료예과",
+    "scores": {
+      "인문학": 46,
+      "사회과학": 50,
+      "교육": 80,
+      "생활과학": 45,
+      "건설": 32,
+      "재료": 32,
+      "기계": 33,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-28",
+    "rank1": "자연과학",
+    "rank2": "교육·사회",
+    "rank3": "공학·기술",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "교육",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 41,
+      "사회과학": 44,
+      "교육": 56,
+      "생활과학": 57,
+      "건설": 43,
+      "재료": 43,
+      "기계": 43,
+      "미술": 20,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-02-30",
+    "rank1": "예체능",
+    "rank2": "인문사회",
+    "rank3": "자연과학",
+    "rank1_sub": "연극·영화",
+    "rank2_sub": "언어·문학",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 59,
+      "사회과학": 66,
+      "교육": 64,
+      "생활과학": 73,
+      "건설": 49,
+      "재료": 49,
+      "기계": 50,
+      "미술": 40,
+      "음악": 100,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "실실용용음음악악",
+      "체체육육",
+      "방방송송··연연예예"
+    ]
+  },
+  {
+    "id": "3-03-01",
+    "rank1": "의학",
+    "rank2": "교육·사회",
+    "rank3": "자연과학",
+    "rank1_sub": "의료·의료예과",
+    "rank2_sub": "교육",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 74,
+      "사회과학": 59,
+      "교육": 79,
+      "생활과학": 76,
+      "건설": 60,
+      "재료": 57,
+      "기계": 47,
+      "미술": 100,
+      "음악": 80,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-02",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "기계",
+    "rank3_sub": "기계",
+    "scores": {
+      "인문학": 27,
+      "사회과학": 35,
+      "교육": 35,
+      "생활과학": 64,
+      "건설": 72,
+      "재료": 59,
+      "기계": 76,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-03",
+    "rank1": "의학",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "의료·의료예과",
+    "rank2_sub": "교통·수송",
+    "rank3_sub": "기계",
+    "scores": {
+      "인문학": 22,
+      "사회과학": 31,
+      "교육": 39,
+      "생활과학": 45,
+      "건설": 54,
+      "재료": 56,
+      "기계": 63,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-04",
+    "rank1": "자연과학",
+    "rank2": "의학",
+    "rank3": "의학",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "간호·보건·약학",
+    "rank3_sub": "의료·의료예과",
+    "scores": {
+      "인문학": 50,
+      "사회과학": 50,
+      "교육": 53,
+      "생활과학": 76,
+      "건설": 54,
+      "재료": 53,
+      "기계": 53,
+      "미술": 40,
+      "음악": 80,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-06",
+    "rank1": "예체능",
+    "rank2": "인문사회",
+    "rank3": "자연과학",
+    "rank1_sub": "음악",
+    "rank2_sub": "법학·행정",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 51,
+      "사회과학": 58,
+      "교육": 56,
+      "생활과학": 62,
+      "건설": 39,
+      "재료": 37,
+      "기계": 46,
+      "미술": 20,
+      "음악": 100,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "실실용용음음악악"
+    ]
+  },
+  {
+    "id": "3-03-08",
+    "rank1": "자연과학",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "수학·물리·천문·지구",
+    "rank2_sub": "전기·전자·컴퓨터",
+    "rank3_sub": "재료",
+    "scores": {
+      "인문학": 26,
+      "사회과학": 32,
+      "교육": 35,
+      "생활과학": 53,
+      "건설": 54,
+      "재료": 81,
+      "기계": 72,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-09",
+    "rank1": "공학·기술",
+    "rank2": "자연과학",
+    "rank3": "자연과학",
+    "rank1_sub": "전기·전자·컴퓨터",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "수학·물리·천문·지구",
+    "scores": {
+      "인문학": 45,
+      "사회과학": 52,
+      "교육": 59,
+      "생활과학": 64,
+      "건설": 42,
+      "재료": 55,
+      "기계": 51,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-10",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "언어·문학",
+    "scores": {
+      "인문학": 60,
+      "사회과학": 63,
+      "교육": 69,
+      "생활과학": 55,
+      "건설": 46,
+      "재료": 43,
+      "기계": 49,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-11",
+    "rank1": "예체능",
+    "rank2": "교육·사회",
+    "rank3": "인문사회",
+    "rank1_sub": "음악",
+    "rank2_sub": "교육",
+    "rank3_sub": "언어·문학",
+    "scores": {
+      "인문학": 50,
+      "사회과학": 49,
+      "교육": 60,
+      "생활과학": 48,
+      "건설": 23,
+      "재료": 26,
+      "기계": 24,
+      "미술": 20,
+      "음악": 60,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "실실실용용용음음음악"
+    ]
+  },
+  {
+    "id": "3-03-12",
+    "rank1": "교육·사회",
+    "rank2": "공학·기술",
+    "rank3": "자연과학",
+    "rank1_sub": "교육",
+    "rank2_sub": "화공·고분자·에너지",
+    "rank3_sub": "수학·물리·천문·지구",
+    "scores": {
+      "인문학": 49,
+      "사회과학": 49,
+      "교육": 79,
+      "생활과학": 59,
+      "건설": 58,
+      "재료": 61,
+      "기계": 70,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-13",
+    "rank1": "의학",
+    "rank2": "자연과학",
+    "rank3": "교육·사회",
+    "rank1_sub": "간호·보건·약학",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 60,
+      "사회과학": 55,
+      "교육": 62,
+      "생활과학": 64,
+      "건설": 50,
+      "재료": 53,
+      "기계": 50,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-14",
+    "rank1": "교육·사회",
+    "rank2": "자연과학",
+    "rank3": "의학",
+    "rank1_sub": "교육",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "의료·의료예과",
+    "scores": {
+      "인문학": 38,
+      "사회과학": 42,
+      "교육": 65,
+      "생활과학": 61,
+      "건설": 41,
+      "재료": 44,
+      "기계": 48,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-15",
+    "rank1": "자연과학",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "화학·생명과학·환경",
+    "rank2_sub": "전기·전자·컴퓨터",
+    "rank3_sub": "전기·전자·컴퓨터",
+    "scores": {
+      "인문학": 36,
+      "사회과학": 36,
+      "교육": 45,
+      "생활과학": 58,
+      "건설": 60,
+      "재료": 69,
+      "기계": 64,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-16",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "재료",
+    "rank3_sub": "재료",
+    "scores": {
+      "인문학": 61,
+      "사회과학": 75,
+      "교육": 50,
+      "생활과학": 68,
+      "건설": 70,
+      "재료": 76,
+      "기계": 69,
+      "미술": 60,
+      "음악": 20,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-17",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "사회과학",
+    "rank2_sub": "경영·경제",
+    "rank3_sub": "법학·행정",
+    "scores": {
+      "인문학": 60,
+      "사회과학": 79,
+      "교육": 62,
+      "생활과학": 58,
+      "건설": 43,
+      "재료": 27,
+      "기계": 30,
+      "미술": 20,
+      "음악": 80,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-18",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "전기·전자·컴퓨터",
+    "rank2_sub": "재료",
+    "rank3_sub": "기계",
+    "scores": {
+      "인문학": 25,
+      "사회과학": 31,
+      "교육": 54,
+      "생활과학": 39,
+      "건설": 62,
+      "재료": 66,
+      "기계": 63,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-19",
+    "rank1": "공학·기술",
+    "rank2": "자연과학",
+    "rank3": "공학·기술",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "화공·고분자·에너지",
+    "scores": {
+      "인문학": 59,
+      "사회과학": 65,
+      "교육": 65,
+      "생활과학": 72,
+      "건설": 67,
+      "재료": 66,
+      "기계": 67,
+      "미술": 80,
+      "음악": 80,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-20",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "사회과학",
+    "rank2_sub": "언어·문학",
+    "rank3_sub": "인문학",
+    "scores": {
+      "인문학": 79,
+      "사회과학": 81,
+      "교육": 59,
+      "생활과학": 61,
+      "건설": 57,
+      "재료": 55,
+      "기계": 57,
+      "미술": 60,
+      "음악": 60,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-21",
+    "rank1": "자연과학",
+    "rank2": "인문사회",
+    "rank3": "공학·기술",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "경영·경제",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 57,
+      "사회과학": 55,
+      "교육": 65,
+      "생활과학": 77,
+      "건설": 51,
+      "재료": 46,
+      "기계": 58,
+      "미술": 40,
+      "음악": 80,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-22",
+    "rank1": "공학·기술",
+    "rank2": "자연과학",
+    "rank3": "공학·기술",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "화학·생명과학·환경",
+    "rank3_sub": "화공·고분자·에너지",
+    "scores": {
+      "인문학": 34,
+      "사회과학": 41,
+      "교육": 49,
+      "생활과학": 42,
+      "건설": 50,
+      "재료": 50,
+      "기계": 50,
+      "미술": 80,
+      "음악": 40,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-23",
+    "rank1": "예체능",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "음악",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 45,
+      "사회과학": 55,
+      "교육": 49,
+      "생활과학": 42,
+      "건설": 47,
+      "재료": 45,
+      "기계": 47,
+      "미술": 40,
+      "음악": 100,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "기기악악",
+      "실실용용음음악악"
+    ]
+  },
+  {
+    "id": "3-03-24",
+    "rank1": "예체능",
+    "rank2": "자연과학",
+    "rank3": "의학",
+    "rank1_sub": "음악",
+    "rank2_sub": "화학·생명과학·환경",
+    "rank3_sub": "의료·의료예과",
+    "scores": {
+      "인문학": 58,
+      "사회과학": 58,
+      "교육": 50,
+      "생활과학": 57,
+      "건설": 48,
+      "재료": 47,
+      "기계": 50,
+      "미술": 60,
+      "음악": 100,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "작작곡곡",
+      "실실용용음음악악",
+      "음음향향"
+    ]
+  },
+  {
+    "id": "3-03-25",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "언어·문학",
+    "scores": {
+      "인문학": 61,
+      "사회과학": 70,
+      "교육": 84,
+      "생활과학": 56,
+      "건설": 50,
+      "재료": 52,
+      "기계": 50,
+      "미술": 60,
+      "음악": 80,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-27",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "의학",
+    "rank1_sub": "언어·문학",
+    "rank2_sub": "인문학",
+    "rank3_sub": "의료·의료예과",
+    "scores": {
+      "인문학": 59,
+      "사회과학": 49,
+      "교육": 53,
+      "생활과학": 54,
+      "건설": 28,
+      "재료": 29,
+      "기계": 31,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-29",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "언어·문학",
+    "rank2_sub": "경영·경제",
+    "rank3_sub": "법학·행정",
+    "scores": {
+      "인문학": 52,
+      "사회과학": 58,
+      "교육": 51,
+      "생활과학": 43,
+      "건설": 20,
+      "재료": 20,
+      "기계": 21,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-03-30",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "인문학",
+    "rank3_sub": "언어·문학",
+    "scores": {
+      "인문학": 63,
+      "사회과학": 62,
+      "교육": 68,
+      "생활과학": 62,
+      "건설": 41,
+      "재료": 40,
+      "기계": 45,
+      "미술": 60,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-01",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "기계",
+    "rank3_sub": "화공·고분자·에너지",
+    "scores": {
+      "인문학": 47,
+      "사회과학": 46,
+      "교육": 48,
+      "생활과학": 63,
+      "건설": 69,
+      "재료": 62,
+      "기계": 75,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-02",
+    "rank1": "인문사회",
+    "rank2": "자연과학",
+    "rank3": "인문사회",
+    "rank1_sub": "사회과학",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "경영·경제",
+    "scores": {
+      "인문학": 60,
+      "사회과학": 69,
+      "교육": 54,
+      "생활과학": 68,
+      "건설": 47,
+      "재료": 46,
+      "기계": 48,
+      "미술": 80,
+      "음악": 60,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-03",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "의학",
+    "rank1_sub": "교육",
+    "rank2_sub": "인문학",
+    "rank3_sub": "의료·의료예과",
+    "scores": {
+      "인문학": 71,
+      "사회과학": 63,
+      "교육": 78,
+      "생활과학": 69,
+      "건설": 63,
+      "재료": 63,
+      "기계": 64,
+      "미술": 80,
+      "음악": 80,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-04",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "언어·문학",
+    "scores": {
+      "인문학": 57,
+      "사회과학": 66,
+      "교육": 70,
+      "생활과학": 53,
+      "건설": 43,
+      "재료": 43,
+      "기계": 43,
+      "미술": 100,
+      "음악": 80,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-05",
+    "rank1": "교육·사회",
+    "rank2": "공학·기술",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "교통·수송",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 52,
+      "사회과학": 56,
+      "교육": 66,
+      "생활과학": 54,
+      "건설": 49,
+      "재료": 49,
+      "기계": 54,
+      "미술": 40,
+      "음악": 60,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-06",
+    "rank1": "교육·사회",
+    "rank2": "자연과학",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 49,
+      "사회과학": 53,
+      "교육": 68,
+      "생활과학": 57,
+      "건설": 35,
+      "재료": 34,
+      "기계": 31,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-07",
+    "rank1": "자연과학",
+    "rank2": "의학",
+    "rank3": "교육·사회",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "의료·의료예과",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 55,
+      "사회과학": 69,
+      "교육": 76,
+      "생활과학": 79,
+      "건설": 65,
+      "재료": 57,
+      "기계": 60,
+      "미술": 40,
+      "음악": 60,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-08",
+    "rank1": "인문사회",
+    "rank2": "교육·사회",
+    "rank3": "자연과학",
+    "rank1_sub": "사회과학",
+    "rank2_sub": "교육",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 54,
+      "사회과학": 68,
+      "교육": 62,
+      "생활과학": 60,
+      "건설": 49,
+      "재료": 55,
+      "기계": 45,
+      "미술": 40,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-09",
+    "rank1": "교육·사회",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "교육",
+    "rank2_sub": "교통·수송",
+    "rank3_sub": "화공·고분자·에너지",
+    "scores": {
+      "인문학": 53,
+      "사회과학": 57,
+      "교육": 60,
+      "생활과학": 56,
+      "건설": 53,
+      "재료": 54,
+      "기계": 53,
+      "미술": 40,
+      "음악": 60,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-10",
+    "rank1": "의학",
+    "rank2": "의학",
+    "rank3": "자연과학",
+    "rank1_sub": "의료·의료예과",
+    "rank2_sub": "간호·보건·약학",
+    "rank3_sub": "화학·생명과학·환경",
+    "scores": {
+      "인문학": 34,
+      "사회과학": 40,
+      "교육": 44,
+      "생활과학": 59,
+      "건설": 52,
+      "재료": 59,
+      "기계": 59,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-11",
+    "rank1": "자연과학",
+    "rank2": "자연과학",
+    "rank3": "자연과학",
+    "rank1_sub": "수학·물리·천문·지구",
+    "rank2_sub": "화학·생명과학·환경",
+    "rank3_sub": "화학·생명과학·환경",
+    "scores": {
+      "인문학": 53,
+      "사회과학": 59,
+      "교육": 59,
+      "생활과학": 62,
+      "건설": 56,
+      "재료": 52,
+      "기계": 59,
+      "미술": 20,
+      "음악": 80,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-12",
+    "rank1": "예체능",
+    "rank2": "교육·사회",
+    "rank3": "인문사회",
+    "rank1_sub": "음악",
+    "rank2_sub": "교육",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 76,
+      "사회과학": 81,
+      "교육": 91,
+      "생활과학": 76,
+      "건설": 75,
+      "재료": 66,
+      "기계": 71,
+      "미술": 100,
+      "음악": 100,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "실실용용음음악악"
+    ]
+  },
+  {
+    "id": "3-04-13",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "재료",
+    "rank3_sub": "재료",
+    "scores": {
+      "인문학": 41,
+      "사회과학": 46,
+      "교육": 61,
+      "생활과학": 52,
+      "건설": 60,
+      "재료": 68,
+      "기계": 61,
+      "미술": 60,
+      "음악": 60,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-14",
+    "rank1": "인문사회",
+    "rank2": "자연과학",
+    "rank3": "자연과학",
+    "rank1_sub": "경영·경제",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 52,
+      "사회과학": 68,
+      "교육": 53,
+      "생활과학": 70,
+      "건설": 60,
+      "재료": 66,
+      "기계": 63,
+      "미술": 40,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-15",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "언어·문학",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "경영·경제",
+    "scores": {
+      "인문학": 68,
+      "사회과학": 72,
+      "교육": 66,
+      "생활과학": 63,
+      "건설": 39,
+      "재료": 39,
+      "기계": 53,
+      "미술": 40,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-16",
+    "rank1": "의학",
+    "rank2": "자연과학",
+    "rank3": "의학",
+    "rank1_sub": "의료·의료예과",
+    "rank2_sub": "화학·생명과학·환경",
+    "rank3_sub": "간호·보건·약학",
+    "scores": {
+      "인문학": 46,
+      "사회과학": 45,
+      "교육": 61,
+      "생활과학": 57,
+      "건설": 56,
+      "재료": 65,
+      "기계": 68,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-17",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "사회과학",
+    "rank2_sub": "인문학",
+    "rank3_sub": "법학·행정",
+    "scores": {
+      "인문학": 53,
+      "사회과학": 57,
+      "교육": 49,
+      "생활과학": 50,
+      "건설": 42,
+      "재료": 38,
+      "기계": 45,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-18",
+    "rank1": "교육·사회",
+    "rank2": "자연과학",
+    "rank3": "자연과학",
+    "rank1_sub": "교육",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 50,
+      "사회과학": 48,
+      "교육": 60,
+      "생활과학": 54,
+      "건설": 48,
+      "재료": 37,
+      "기계": 45,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-19",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "교육·사회",
+    "rank1_sub": "언어·문학",
+    "rank2_sub": "인문학",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 71,
+      "사회과학": 67,
+      "교육": 68,
+      "생활과학": 54,
+      "건설": 34,
+      "재료": 33,
+      "기계": 33,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-20",
+    "rank1": "자연과학",
+    "rank2": "교육·사회",
+    "rank3": "의학",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "교육",
+    "rank3_sub": "간호·보건·약학",
+    "scores": {
+      "인문학": 57,
+      "사회과학": 57,
+      "교육": 68,
+      "생활과학": 78,
+      "건설": 49,
+      "재료": 42,
+      "기계": 49,
+      "미술": 40,
+      "음악": 100,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-21",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "언어·문학",
+    "scores": {
+      "인문학": 63,
+      "사회과학": 67,
+      "교육": 82,
+      "생활과학": 62,
+      "건설": 42,
+      "재료": 41,
+      "기계": 40,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-22",
+    "rank1": "교육·사회",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "교육",
+    "rank2_sub": "교통·수송",
+    "rank3_sub": "건설",
+    "scores": {
+      "인문학": 50,
+      "사회과학": 55,
+      "교육": 67,
+      "생활과학": 57,
+      "건설": 63,
+      "재료": 56,
+      "기계": 58,
+      "미술": 40,
+      "음악": 80,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-23",
+    "rank1": "공학·기술",
+    "rank2": "자연과학",
+    "rank3": "교육·사회",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 62,
+      "사회과학": 61,
+      "교육": 68,
+      "생활과학": 70,
+      "건설": 65,
+      "재료": 64,
+      "기계": 66,
+      "미술": 60,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-24",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "언어·문학",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "경영·경제",
+    "scores": {
+      "인문학": 60,
+      "사회과학": 71,
+      "교육": 52,
+      "생활과학": 50,
+      "건설": 50,
+      "재료": 47,
+      "기계": 54,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-25",
+    "rank1": "교육·사회",
+    "rank2": "의학",
+    "rank3": "자연과학",
+    "rank1_sub": "교육",
+    "rank2_sub": "간호·보건·약학",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 44,
+      "사회과학": 46,
+      "교육": 56,
+      "생활과학": 50,
+      "건설": 37,
+      "재료": 37,
+      "기계": 37,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-26",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "건설",
+    "rank3_sub": "재료",
+    "scores": {
+      "인문학": 62,
+      "사회과학": 70,
+      "교육": 74,
+      "생활과학": 73,
+      "건설": 86,
+      "재료": 85,
+      "기계": 84,
+      "미술": 40,
+      "음악": 20,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-27",
+    "rank1": "자연과학",
+    "rank2": "자연과학",
+    "rank3": "공학·기술",
+    "rank1_sub": "수학·물리·천문·지구",
+    "rank2_sub": "화학·생명과학·환경",
+    "rank3_sub": "화공·고분자·에너지",
+    "scores": {
+      "인문학": 48,
+      "사회과학": 53,
+      "교육": 56,
+      "생활과학": 43,
+      "건설": 57,
+      "재료": 57,
+      "기계": 60,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-28",
+    "rank1": "교육·사회",
+    "rank2": "자연과학",
+    "rank3": "자연과학",
+    "rank1_sub": "교육",
+    "rank2_sub": "수학·물리·천문·지구",
+    "rank3_sub": "수학·물리·천문·지구",
+    "scores": {
+      "인문학": 37,
+      "사회과학": 43,
+      "교육": 66,
+      "생활과학": 47,
+      "건설": 54,
+      "재료": 55,
+      "기계": 56,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-04-29",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "법학·행정",
+    "scores": {
+      "인문학": 76,
+      "사회과학": 80,
+      "교육": 83,
+      "생활과학": 61,
+      "건설": 43,
+      "재료": 42,
+      "기계": 40,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-01",
+    "rank1": "교육·사회",
+    "rank2": "자연과학",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "인문학",
+    "scores": {
+      "인문학": 54,
+      "사회과학": 53,
+      "교육": 57,
+      "생활과학": 56,
+      "건설": 37,
+      "재료": 36,
+      "기계": 38,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-02",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "의학",
+    "rank1_sub": "교육",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "간호·보건·약학",
+    "scores": {
+      "인문학": 44,
+      "사회과학": 59,
+      "교육": 62,
+      "생활과학": 53,
+      "건설": 32,
+      "재료": 30,
+      "기계": 32,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-03",
+    "rank1": "교육·사회",
+    "rank2": "의학",
+    "rank3": "의학",
+    "rank1_sub": "교육",
+    "rank2_sub": "의료·의료예과",
+    "rank3_sub": "간호·보건·약학",
+    "scores": {
+      "인문학": 52,
+      "사회과학": 56,
+      "교육": 72,
+      "생활과학": 62,
+      "건설": 55,
+      "재료": 56,
+      "기계": 58,
+      "미술": 60,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-04",
+    "rank1": "자연과학",
+    "rank2": "자연과학",
+    "rank3": "공학·기술",
+    "rank1_sub": "수학·물리·천문·지구",
+    "rank2_sub": "화학·생명과학·환경",
+    "rank3_sub": "기계",
+    "scores": {
+      "인문학": 32,
+      "사회과학": 31,
+      "교육": 48,
+      "생활과학": 50,
+      "건설": 55,
+      "재료": 61,
+      "기계": 66,
+      "미술": 40,
+      "음악": 20,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-05",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "기계",
+    "rank3_sub": "전기·전자·컴퓨터",
+    "scores": {
+      "인문학": 35,
+      "사회과학": 41,
+      "교육": 45,
+      "생활과학": 35,
+      "건설": 47,
+      "재료": 46,
+      "기계": 49,
+      "미술": 20,
+      "음악": 80,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-06",
+    "rank1": "자연과학",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "수학·물리·천문·지구",
+    "rank2_sub": "전기·전자·컴퓨터",
+    "rank3_sub": "재료",
+    "scores": {
+      "인문학": 42,
+      "사회과학": 42,
+      "교육": 58,
+      "생활과학": 62,
+      "건설": 64,
+      "재료": 79,
+      "기계": 67,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-07",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "언어·문학",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 47,
+      "사회과학": 50,
+      "교육": 64,
+      "생활과학": 48,
+      "건설": 39,
+      "재료": 39,
+      "기계": 43,
+      "미술": 40,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-08",
+    "rank1": "자연과학",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "수학·물리·천문·지구",
+    "rank2_sub": "재료",
+    "rank3_sub": "전기·전자·컴퓨터",
+    "scores": {
+      "인문학": 32,
+      "사회과학": 43,
+      "교육": 37,
+      "생활과학": 53,
+      "건설": 75,
+      "재료": 85,
+      "기계": 79,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-09",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "자연과학",
+    "rank1_sub": "교육",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 39,
+      "사회과학": 50,
+      "교육": 55,
+      "생활과학": 47,
+      "건설": 38,
+      "재료": 38,
+      "기계": 36,
+      "미술": 60,
+      "음악": 80,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-10",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "재료",
+    "rank3_sub": "기계",
+    "scores": {
+      "인문학": 49,
+      "사회과학": 56,
+      "교육": 57,
+      "생활과학": 70,
+      "건설": 78,
+      "재료": 90,
+      "기계": 89,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-11",
+    "rank1": "자연과학",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "교통·수송",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 34,
+      "사회과학": 38,
+      "교육": 42,
+      "생활과학": 59,
+      "건설": 46,
+      "재료": 46,
+      "기계": 51,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-12",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "법학·행정",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "인문학",
+    "scores": {
+      "인문학": 71,
+      "사회과학": 76,
+      "교육": 70,
+      "생활과학": 59,
+      "건설": 52,
+      "재료": 48,
+      "기계": 49,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-13",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "법학·행정",
+    "rank2_sub": "경영·경제",
+    "rank3_sub": "언어·문학",
+    "scores": {
+      "인문학": 78,
+      "사회과학": 78,
+      "교육": 61,
+      "생활과학": 52,
+      "건설": 37,
+      "재료": 32,
+      "기계": 39,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-15",
+    "rank1": "예체능",
+    "rank2": "의학",
+    "rank3": "공학·기술",
+    "rank1_sub": "연극·영화",
+    "rank2_sub": "의료·의료예과",
+    "rank3_sub": "재료",
+    "scores": {
+      "인문학": 24,
+      "사회과학": 28,
+      "교육": 45,
+      "생활과학": 60,
+      "건설": 51,
+      "재료": 62,
+      "기계": 50,
+      "미술": 40,
+      "음악": 100,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "연연극극"
+    ]
+  },
+  {
+    "id": "3-05-16",
+    "rank1": "자연과학",
+    "rank2": "의학",
+    "rank3": "의학",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "의료·의료예과",
+    "rank3_sub": "간호·보건·약학",
+    "scores": {
+      "인문학": 48,
+      "사회과학": 49,
+      "교육": 54,
+      "생활과학": 61,
+      "건설": 31,
+      "재료": 31,
+      "기계": 31,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-17",
+    "rank1": "교육·사회",
+    "rank2": "의학",
+    "rank3": "자연과학",
+    "rank1_sub": "교육",
+    "rank2_sub": "의료·의료예과",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 48,
+      "사회과학": 45,
+      "교육": 75,
+      "생활과학": 62,
+      "건설": 49,
+      "재료": 49,
+      "기계": 49,
+      "미술": 60,
+      "음악": 80,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-18",
+    "rank1": "자연과학",
+    "rank2": "공학·기술",
+    "rank3": "자연과학",
+    "rank1_sub": "수학·물리·천문·지구",
+    "rank2_sub": "화공·고분자·에너지",
+    "rank3_sub": "화학·생명과학·환경",
+    "scores": {
+      "인문학": 71,
+      "사회과학": 47,
+      "교육": 52,
+      "생활과학": 68,
+      "건설": 56,
+      "재료": 76,
+      "기계": 62,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-19",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "교육·사회",
+    "rank1_sub": "사회과학",
+    "rank2_sub": "법학·행정",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 52,
+      "사회과학": 58,
+      "교육": 58,
+      "생활과학": 45,
+      "건설": 25,
+      "재료": 24,
+      "기계": 23,
+      "미술": 40,
+      "음악": 20,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-20",
+    "rank1": "예체능",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "미술",
+    "rank2_sub": "법학·행정",
+    "rank3_sub": "언어·문학",
+    "scores": {
+      "인문학": 65,
+      "사회과학": 68,
+      "교육": 61,
+      "생활과학": 46,
+      "건설": 27,
+      "재료": 20,
+      "기계": 21,
+      "미술": 100,
+      "음악": 20,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "디디자자인인",
+      "순순수수미미술술",
+      "응응용용미미술술"
+    ]
+  },
+  {
+    "id": "3-05-21",
+    "rank1": "교육·사회",
+    "rank2": "자연과학",
+    "rank3": "의학",
+    "rank1_sub": "교육",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "간호·보건·약학",
+    "scores": {
+      "인문학": 42,
+      "사회과학": 48,
+      "교육": 61,
+      "생활과학": 58,
+      "건설": 43,
+      "재료": 42,
+      "기계": 45,
+      "미술": 20,
+      "음악": 60,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-22",
+    "rank1": "자연과학",
+    "rank2": "교육·사회",
+    "rank3": "공학·기술",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "교육",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 52,
+      "사회과학": 56,
+      "교육": 60,
+      "생활과학": 62,
+      "건설": 55,
+      "재료": 53,
+      "기계": 53,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-23",
+    "rank1": "교육·사회",
+    "rank2": "자연과학",
+    "rank3": "의학",
+    "rank1_sub": "교육",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "간호·보건·약학",
+    "scores": {
+      "인문학": 53,
+      "사회과학": 57,
+      "교육": 72,
+      "생활과학": 61,
+      "건설": 47,
+      "재료": 45,
+      "기계": 51,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-24",
+    "rank1": "의학",
+    "rank2": "교육·사회",
+    "rank3": "의학",
+    "rank1_sub": "간호·보건·약학",
+    "rank2_sub": "교육",
+    "rank3_sub": "의료·의료예과",
+    "scores": {
+      "인문학": 38,
+      "사회과학": 43,
+      "교육": 54,
+      "생활과학": 43,
+      "건설": 36,
+      "재료": 40,
+      "기계": 41,
+      "미술": 40,
+      "음악": 100,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-25",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "기계",
+    "rank2_sub": "건설",
+    "rank3_sub": "전기·전자·컴퓨터",
+    "scores": {
+      "인문학": 46,
+      "사회과학": 66,
+      "교육": 54,
+      "생활과학": 63,
+      "건설": 82,
+      "재료": 76,
+      "기계": 83,
+      "미술": 60,
+      "음악": 60,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-26",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "전기·전자·컴퓨터",
+    "rank2_sub": "재료",
+    "rank3_sub": "기계",
+    "scores": {
+      "인문학": 45,
+      "사회과학": 44,
+      "교육": 56,
+      "생활과학": 40,
+      "건설": 54,
+      "재료": 62,
+      "기계": 60,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-27",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "법학·행정",
+    "rank2_sub": "언어·문학",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 69,
+      "사회과학": 86,
+      "교육": 61,
+      "생활과학": 66,
+      "건설": 25,
+      "재료": 20,
+      "기계": 22,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-28",
+    "rank1": "자연과학",
+    "rank2": "자연과학",
+    "rank3": "공학·기술",
+    "rank1_sub": "수학·물리·천문·지구",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 47,
+      "사회과학": 64,
+      "교육": 58,
+      "생활과학": 71,
+      "건설": 63,
+      "재료": 69,
+      "기계": 65,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-05-29",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "사회과학",
+    "rank2_sub": "경영·경제",
+    "rank3_sub": "언어·문학",
+    "scores": {
+      "인문학": 67,
+      "사회과학": 81,
+      "교육": 66,
+      "생활과학": 60,
+      "건설": 43,
+      "재료": 23,
+      "기계": 40,
+      "미술": 80,
+      "음악": 100,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-01",
+    "rank1": "자연과학",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "전기·전자·컴퓨터",
+    "rank3_sub": "화공·고분자·에너지",
+    "scores": {
+      "인문학": 48,
+      "사회과학": 46,
+      "교육": 49,
+      "생활과학": 67,
+      "건설": 58,
+      "재료": 54,
+      "기계": 60,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-02",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "사회과학",
+    "rank2_sub": "경영·경제",
+    "rank3_sub": "법학·행정",
+    "scores": {
+      "인문학": 55,
+      "사회과학": 64,
+      "교육": 51,
+      "생활과학": 36,
+      "건설": 46,
+      "재료": 41,
+      "기계": 45,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-03",
+    "rank1": "예체능",
+    "rank2": "교육·사회",
+    "rank3": "자연과학",
+    "rank1_sub": "무용·체육",
+    "rank2_sub": "교육",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 51,
+      "사회과학": 61,
+      "교육": 68,
+      "생활과학": 66,
+      "건설": 46,
+      "재료": 39,
+      "기계": 38,
+      "미술": 40,
+      "음악": 60,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "무무용용",
+      "방방송송··연연예예"
+    ]
+  },
+  {
+    "id": "3-06-04",
+    "rank1": "자연과학",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "수학·물리·천문·지구",
+    "rank2_sub": "기계",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 32,
+      "사회과학": 33,
+      "교육": 56,
+      "생활과학": 70,
+      "건설": 75,
+      "재료": 77,
+      "기계": 84,
+      "미술": 40,
+      "음악": 80,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-05",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "전기·전자·컴퓨터",
+    "rank3_sub": "기계",
+    "scores": {
+      "인문학": 67,
+      "사회과학": 74,
+      "교육": 63,
+      "생활과학": 63,
+      "건설": 72,
+      "재료": 82,
+      "기계": 82,
+      "미술": 20,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-06",
+    "rank1": "인문사회",
+    "rank2": "교육·사회",
+    "rank3": "인문사회",
+    "rank1_sub": "법학·행정",
+    "rank2_sub": "교육",
+    "rank3_sub": "경영·경제",
+    "scores": {
+      "인문학": 66,
+      "사회과학": 77,
+      "교육": 86,
+      "생활과학": 68,
+      "건설": 38,
+      "재료": 31,
+      "기계": 31,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-07",
+    "rank1": "의학",
+    "rank2": "의학",
+    "rank3": "인문사회",
+    "rank1_sub": "의료·의료예과",
+    "rank2_sub": "간호·보건·약학",
+    "rank3_sub": "법학·행정",
+    "scores": {
+      "인문학": 54,
+      "사회과학": 70,
+      "교육": 65,
+      "생활과학": 68,
+      "건설": 57,
+      "재료": 63,
+      "기계": 52,
+      "미술": 80,
+      "음악": 40,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-08",
+    "rank1": "예체능",
+    "rank2": "교육·사회",
+    "rank3": "교육·사회",
+    "rank1_sub": "무용·체육",
+    "rank2_sub": "교육",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 58,
+      "사회과학": 62,
+      "교육": 77,
+      "생활과학": 65,
+      "건설": 65,
+      "재료": 68,
+      "기계": 70,
+      "미술": 60,
+      "음악": 80,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "체체육육"
+    ]
+  },
+  {
+    "id": "3-06-09",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "사회과학",
+    "rank2_sub": "언어·문학",
+    "rank3_sub": "인문학",
+    "scores": {
+      "인문학": 62,
+      "사회과학": 71,
+      "교육": 56,
+      "생활과학": 47,
+      "건설": 46,
+      "재료": 44,
+      "기계": 52,
+      "미술": 60,
+      "음악": 40,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-10",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "인문학",
+    "scores": {
+      "인문학": 52,
+      "사회과학": 54,
+      "교육": 59,
+      "생활과학": 47,
+      "건설": 36,
+      "재료": 33,
+      "기계": 35,
+      "미술": 60,
+      "음악": 20,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-11",
+    "rank1": "의학",
+    "rank2": "의학",
+    "rank3": "자연과학",
+    "rank1_sub": "의료·의료예과",
+    "rank2_sub": "간호·보건·약학",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 48,
+      "사회과학": 51,
+      "교육": 53,
+      "생활과학": 63,
+      "건설": 54,
+      "재료": 57,
+      "기계": 54,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-12",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "전기·전자·컴퓨터",
+    "rank3_sub": "기계",
+    "scores": {
+      "인문학": 35,
+      "사회과학": 40,
+      "교육": 50,
+      "생활과학": 64,
+      "건설": 57,
+      "재료": 64,
+      "기계": 64,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-13",
+    "rank1": "의학",
+    "rank2": "자연과학",
+    "rank3": "의학",
+    "rank1_sub": "의료·의료예과",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "간호·보건·약학",
+    "scores": {
+      "인문학": 38,
+      "사회과학": 42,
+      "교육": 31,
+      "생활과학": 65,
+      "건설": 48,
+      "재료": 46,
+      "기계": 48,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-14",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "자연과학",
+    "rank1_sub": "사회과학",
+    "rank2_sub": "법학·행정",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 49,
+      "사회과학": 59,
+      "교육": 54,
+      "생활과학": 58,
+      "건설": 35,
+      "재료": 36,
+      "기계": 36,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-15",
+    "rank1": "자연과학",
+    "rank2": "자연과학",
+    "rank3": "자연과학",
+    "rank1_sub": "화학·생명과학·환경",
+    "rank2_sub": "수학·물리·천문·지구",
+    "rank3_sub": "수학·물리·천문·지구",
+    "scores": {
+      "인문학": 47,
+      "사회과학": 45,
+      "교육": 55,
+      "생활과학": 47,
+      "건설": 57,
+      "재료": 58,
+      "기계": 55,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-16",
+    "rank1": "자연과학",
+    "rank2": "공학·기술",
+    "rank3": "교육·사회",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "교통·수송",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 49,
+      "사회과학": 51,
+      "교육": 62,
+      "생활과학": 72,
+      "건설": 57,
+      "재료": 56,
+      "기계": 61,
+      "미술": 40,
+      "음악": 80,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-17",
+    "rank1": "교육·사회",
+    "rank2": "공학·기술",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "전기·전자·컴퓨터",
+    "rank3_sub": "법학·행정",
+    "scores": {
+      "인문학": 46,
+      "사회과학": 52,
+      "교육": 65,
+      "생활과학": 45,
+      "건설": 47,
+      "재료": 47,
+      "기계": 51,
+      "미술": 20,
+      "음악": 60,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-18",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "의학",
+    "rank1_sub": "교육",
+    "rank2_sub": "언어·문학",
+    "rank3_sub": "의료·의료예과",
+    "scores": {
+      "인문학": 60,
+      "사회과학": 59,
+      "교육": 77,
+      "생활과학": 59,
+      "건설": 44,
+      "재료": 46,
+      "기계": 51,
+      "미술": 80,
+      "음악": 60,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-19",
+    "rank1": "예체능",
+    "rank2": "자연과학",
+    "rank3": "자연과학",
+    "rank1_sub": "연극·영화",
+    "rank2_sub": "화학·생명과학·환경",
+    "rank3_sub": "화학·생명과학·환경",
+    "scores": {
+      "인문학": 36,
+      "사회과학": 38,
+      "교육": 52,
+      "생활과학": 47,
+      "건설": 47,
+      "재료": 48,
+      "기계": 51,
+      "미술": 40,
+      "음악": 100,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "음음악악학학",
+      "연연극극",
+      "영영화화"
+    ]
+  },
+  {
+    "id": "3-06-20",
+    "rank1": "자연과학",
+    "rank2": "공학·기술",
+    "rank3": "자연과학",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "전기·전자·컴퓨터",
+    "rank3_sub": "수학·물리·천문·지구",
+    "scores": {
+      "인문학": 68,
+      "사회과학": 79,
+      "교육": 69,
+      "생활과학": 86,
+      "건설": 70,
+      "재료": 83,
+      "기계": 67,
+      "미술": 100,
+      "음악": 100,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-21",
+    "rank1": "인문사회",
+    "rank2": "자연과학",
+    "rank3": "인문사회",
+    "rank1_sub": "경영·경제",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 50,
+      "사회과학": 56,
+      "교육": 55,
+      "생활과학": 58,
+      "건설": 41,
+      "재료": 37,
+      "기계": 39,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-22",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "교육·사회",
+    "rank1_sub": "언어·문학",
+    "rank2_sub": "인문학",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 72,
+      "사회과학": 69,
+      "교육": 70,
+      "생활과학": 65,
+      "건설": 39,
+      "재료": 38,
+      "기계": 42,
+      "미술": 60,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-23",
+    "rank1": "자연과학",
+    "rank2": "자연과학",
+    "rank3": "공학·기술",
+    "rank1_sub": "화학·생명과학·환경",
+    "rank2_sub": "수학·물리·천문·지구",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 53,
+      "사회과학": 57,
+      "교육": 59,
+      "생활과학": 64,
+      "건설": 69,
+      "재료": 65,
+      "기계": 62,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-24",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "자연과학",
+    "rank1_sub": "교육",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 69,
+      "사회과학": 85,
+      "교육": 92,
+      "생활과학": 76,
+      "건설": 65,
+      "재료": 65,
+      "기계": 66,
+      "미술": 60,
+      "음악": 100,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-25",
+    "rank1": "의학",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "의료·의료예과",
+    "rank2_sub": "교통·수송",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 36,
+      "사회과학": 48,
+      "교육": 32,
+      "생활과학": 54,
+      "건설": 50,
+      "재료": 48,
+      "기계": 49,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-06-26",
+    "rank1": "예체능",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "무용·체육",
+    "rank2_sub": "전기·전자·컴퓨터",
+    "rank3_sub": "기계",
+    "scores": {
+      "인문학": 33,
+      "사회과학": 40,
+      "교육": 49,
+      "생활과학": 33,
+      "건설": 48,
+      "재료": 47,
+      "기계": 51,
+      "미술": 60,
+      "음악": 20,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "체체육육"
+    ]
+  },
+  {
+    "id": "3-06-27",
+    "rank1": "예체능",
+    "rank2": "교육·사회",
+    "rank3": "자연과학",
+    "rank1_sub": "미술",
+    "rank2_sub": "교육",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 51,
+      "사회과학": 54,
+      "교육": 63,
+      "생활과학": 62,
+      "건설": 53,
+      "재료": 53,
+      "기계": 53,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "디디디디자자자자인인"
+    ]
+  },
+  {
+    "id": "3-07-01",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "언어·문학",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 64,
+      "사회과학": 65,
+      "교육": 67,
+      "생활과학": 54,
+      "건설": 40,
+      "재료": 36,
+      "기계": 40,
+      "미술": 80,
+      "음악": 60,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-07-02",
+    "rank1": "의학",
+    "rank2": "의학",
+    "rank3": "교육·사회",
+    "rank1_sub": "의료·의료예과",
+    "rank2_sub": "간호·보건·약학",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 49,
+      "사회과학": 46,
+      "교육": 55,
+      "생활과학": 51,
+      "건설": 33,
+      "재료": 33,
+      "기계": 43,
+      "미술": 60,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-07-03",
+    "rank1": "미확인",
+    "rank2": "미확인",
+    "rank3": "미확인",
+    "rank1_sub": "미확인",
+    "rank2_sub": "미확인",
+    "rank3_sub": "미확인",
+    "scores": {
+      "인문학": 47,
+      "사회과학": 55,
+      "교육": 57,
+      "생활과학": 81,
+      "건설": 59,
+      "재료": 57,
+      "기계": 71,
+      "미술": 60,
+      "음악": 80,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-07-04",
+    "rank1": "예체능",
+    "rank2": "교육·사회",
+    "rank3": "자연과학",
+    "rank1_sub": "무용·체육",
+    "rank2_sub": "교육",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 53,
+      "사회과학": 55,
+      "교육": 62,
+      "생활과학": 61,
+      "건설": 51,
+      "재료": 50,
+      "기계": 51,
+      "미술": 40,
+      "음악": 100,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "무무용용"
+    ]
+  },
+  {
+    "id": "3-07-05",
+    "rank1": "예체능",
+    "rank2": "교육·사회",
+    "rank3": "인문사회",
+    "rank1_sub": "미술",
+    "rank2_sub": "교육",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 44,
+      "사회과학": 52,
+      "교육": 58,
+      "생활과학": 50,
+      "건설": 40,
+      "재료": 39,
+      "기계": 38,
+      "미술": 80,
+      "음악": 60,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "공공예예",
+      "디디자자인인",
+      "순순수수미미술술"
+    ]
+  },
+  {
+    "id": "3-07-06",
+    "rank1": "예체능",
+    "rank2": "교육·사회",
+    "rank3": "공학·기술",
+    "rank1_sub": "무용·체육",
+    "rank2_sub": "교육",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 51,
+      "사회과학": 54,
+      "교육": 61,
+      "생활과학": 60,
+      "건설": 53,
+      "재료": 53,
+      "기계": 53,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "체체육육"
+    ]
+  },
+  {
+    "id": "3-07-07",
+    "rank1": "공학·기술",
+    "rank2": "자연과학",
+    "rank3": "공학·기술",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "화공·고분자·에너지",
+    "scores": {
+      "인문학": 52,
+      "사회과학": 53,
+      "교육": 40,
+      "생활과학": 60,
+      "건설": 57,
+      "재료": 54,
+      "기계": 53,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-07-08",
+    "rank1": "예체능",
+    "rank2": "공학·기술",
+    "rank3": "인문사회",
+    "rank1_sub": "무용·체육",
+    "rank2_sub": "교통·수송",
+    "rank3_sub": "인문학",
+    "scores": {
+      "인문학": 50,
+      "사회과학": 42,
+      "교육": 46,
+      "생활과학": 49,
+      "건설": 45,
+      "재료": 44,
+      "기계": 47,
+      "미술": 60,
+      "음악": 80,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "무무용용",
+      "체체육육"
+    ]
+  },
+  {
+    "id": "3-07-09",
+    "rank1": "예체능",
+    "rank2": "인문사회",
+    "rank3": "교육·사회",
+    "rank1_sub": "미술",
+    "rank2_sub": "인문학",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 68,
+      "사회과학": 63,
+      "교육": 65,
+      "생활과학": 63,
+      "건설": 47,
+      "재료": 39,
+      "기계": 41,
+      "미술": 100,
+      "음악": 60,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "디디자자인인",
+      "미미술술학학",
+      "영영상상예예술술"
+    ]
+  },
+  {
+    "id": "3-07-10",
+    "rank1": "교육·사회",
+    "rank2": "의학",
+    "rank3": "의학",
+    "rank1_sub": "교육",
+    "rank2_sub": "의료·의료예과",
+    "rank3_sub": "의료·의료예과",
+    "scores": {
+      "인문학": 48,
+      "사회과학": 48,
+      "교육": 70,
+      "생활과학": 60,
+      "건설": 52,
+      "재료": 53,
+      "기계": 53,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-07-11",
+    "rank1": "자연과학",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "수학·물리·천문·지구",
+    "rank2_sub": "교통·수송",
+    "rank3_sub": "재료",
+    "scores": {
+      "인문학": 41,
+      "사회과학": 44,
+      "교육": 57,
+      "생활과학": 55,
+      "건설": 63,
+      "재료": 64,
+      "기계": 60,
+      "미술": 40,
+      "음악": 60,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-07-13",
+    "rank1": "예체능",
+    "rank2": "인문사회",
+    "rank3": "교육·사회",
+    "rank1_sub": "응용예술",
+    "rank2_sub": "언어·문학",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 52,
+      "사회과학": 56,
+      "교육": 73,
+      "생활과학": 56,
+      "건설": 40,
+      "재료": 37,
+      "기계": 40,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "사사진진",
+      "영영상상예예술술",
+      "음음향향"
+    ]
+  },
+  {
+    "id": "3-07-14",
+    "rank1": "자연과학",
+    "rank2": "자연과학",
+    "rank3": "공학·기술",
+    "rank1_sub": "화학·생명과학·환경",
+    "rank2_sub": "수학·물리·천문·지구",
+    "rank3_sub": "재료",
+    "scores": {
+      "인문학": 20,
+      "사회과학": 25,
+      "교육": 35,
+      "생활과학": 55,
+      "건설": 62,
+      "재료": 73,
+      "기계": 55,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-07-15",
+    "rank1": "자연과학",
+    "rank2": "자연과학",
+    "rank3": "공학·기술",
+    "rank1_sub": "수학·물리·천문·지구",
+    "rank2_sub": "화학·생명과학·환경",
+    "rank3_sub": "화공·고분자·에너지",
+    "scores": {
+      "인문학": 32,
+      "사회과학": 29,
+      "교육": 44,
+      "생활과학": 48,
+      "건설": 57,
+      "재료": 59,
+      "기계": 61,
+      "미술": 40,
+      "음악": 20,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-07-16",
+    "rank1": "의학",
+    "rank2": "의학",
+    "rank3": "자연과학",
+    "rank1_sub": "의료·의료예과",
+    "rank2_sub": "간호·보건·약학",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 36,
+      "사회과학": 37,
+      "교육": 53,
+      "생활과학": 55,
+      "건설": 32,
+      "재료": 35,
+      "기계": 36,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-07-17",
+    "rank1": "예체능",
+    "rank2": "인문사회",
+    "rank3": "교육·사회",
+    "rank1_sub": "응용예술",
+    "rank2_sub": "언어·문학",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 45,
+      "사회과학": 47,
+      "교육": 59,
+      "생활과학": 54,
+      "건설": 41,
+      "재료": 41,
+      "기계": 37,
+      "미술": 80,
+      "음악": 60,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "디디자자인인",
+      "만만화화((웹웹툰툰",
+      "애애니니메메이이션션"
+    ]
+  },
+  {
+    "id": "3-07-18",
+    "rank1": "인문사회",
+    "rank2": "의학",
+    "rank3": "교육·사회",
+    "rank1_sub": "언어·문학",
+    "rank2_sub": "간호·보건·약학",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 59,
+      "사회과학": 62,
+      "교육": 65,
+      "생활과학": 59,
+      "건설": 39,
+      "재료": 40,
+      "기계": 40,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-07-19",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "자연과학",
+    "rank1_sub": "재료",
+    "rank2_sub": "전기·전자·컴퓨터",
+    "rank3_sub": "수학·물리·천문·지구",
+    "scores": {
+      "인문학": 29,
+      "사회과학": 35,
+      "교육": 32,
+      "생활과학": 58,
+      "건설": 69,
+      "재료": 93,
+      "기계": 81,
+      "미술": 40,
+      "음악": 20,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-07-20",
+    "rank1": "자연과학",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "인문학",
+    "rank3_sub": "경영·경제",
+    "scores": {
+      "인문학": 67,
+      "사회과학": 63,
+      "교육": 52,
+      "생활과학": 72,
+      "건설": 41,
+      "재료": 39,
+      "기계": 34,
+      "미술": 100,
+      "음악": 60,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-07-21",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "경영·경제",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "인문학",
+    "scores": {
+      "인문학": 79,
+      "사회과학": 80,
+      "교육": 71,
+      "생활과학": 57,
+      "건설": 62,
+      "재료": 39,
+      "기계": 49,
+      "미술": 40,
+      "음악": 60,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-07-22",
+    "rank1": "자연과학",
+    "rank2": "공학·기술",
+    "rank3": "자연과학",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "교통·수송",
+    "rank3_sub": "수학·물리·천문·지구",
+    "scores": {
+      "인문학": 47,
+      "사회과학": 52,
+      "교육": 51,
+      "생활과학": 65,
+      "건설": 59,
+      "재료": 58,
+      "기계": 55,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-07-23",
+    "rank1": "공학·기술",
+    "rank2": "의학",
+    "rank3": "공학·기술",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "간호·보건·약학",
+    "rank3_sub": "기계",
+    "scores": {
+      "인문학": 56,
+      "사회과학": 68,
+      "교육": 65,
+      "생활과학": 64,
+      "건설": 68,
+      "재료": 60,
+      "기계": 72,
+      "미술": 40,
+      "음악": 80,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-07-24",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "자연과학",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "기계",
+    "rank3_sub": "수학·물리·천문·지구",
+    "scores": {
+      "인문학": 42,
+      "사회과학": 51,
+      "교육": 66,
+      "생활과학": 58,
+      "건설": 59,
+      "재료": 66,
+      "기계": 68,
+      "미술": 40,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-07-25",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "공학·기술",
+    "rank1_sub": "교육",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 56,
+      "사회과학": 57,
+      "교육": 63,
+      "생활과학": 46,
+      "건설": 52,
+      "재료": 56,
+      "기계": 53,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-07-26",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "의학",
+    "rank1_sub": "교육",
+    "rank2_sub": "경영·경제",
+    "rank3_sub": "간호·보건·약학",
+    "scores": {
+      "인문학": 52,
+      "사회과학": 53,
+      "교육": 68,
+      "생활과학": 55,
+      "건설": 38,
+      "재료": 52,
+      "기계": 46,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-07-27",
+    "rank1": "인문사회",
+    "rank2": "교육·사회",
+    "rank3": "인문사회",
+    "rank1_sub": "언어·문학",
+    "rank2_sub": "교육",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 46,
+      "사회과학": 47,
+      "교육": 58,
+      "생활과학": 40,
+      "건설": 28,
+      "재료": 28,
+      "기계": 26,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-07-28",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "법학·행정",
+    "rank2_sub": "경영·경제",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 72,
+      "사회과학": 75,
+      "교육": 54,
+      "생활과학": 69,
+      "건설": 42,
+      "재료": 26,
+      "기계": 38,
+      "미술": 40,
+      "음악": 80,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-01",
+    "rank1": "자연과학",
+    "rank2": "의학",
+    "rank3": "의학",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "간호·보건·약학",
+    "rank3_sub": "의료·의료예과",
+    "scores": {
+      "인문학": 63,
+      "사회과학": 67,
+      "교육": 60,
+      "생활과학": 82,
+      "건설": 61,
+      "재료": 60,
+      "기계": 60,
+      "미술": 40,
+      "음악": 100,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-02",
+    "rank1": "자연과학",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "화학·생명과학·환경",
+    "rank2_sub": "화공·고분자·에너지",
+    "rank3_sub": "재료",
+    "scores": {
+      "인문학": 45,
+      "사회과학": 47,
+      "교육": 68,
+      "생활과학": 74,
+      "건설": 81,
+      "재료": 88,
+      "기계": 87,
+      "미술": 80,
+      "음악": 60,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-03",
+    "rank1": "공학·기술",
+    "rank2": "자연과학",
+    "rank3": "공학·기술",
+    "rank1_sub": "전기·전자·컴퓨터",
+    "rank2_sub": "화학·생명과학·환경",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 31,
+      "사회과학": 29,
+      "교육": 48,
+      "생활과학": 64,
+      "건설": 57,
+      "재료": 73,
+      "기계": 61,
+      "미술": 60,
+      "음악": 20,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-06",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "교육·사회",
+    "rank1_sub": "언어·문학",
+    "rank2_sub": "인문학",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 71,
+      "사회과학": 63,
+      "교육": 69,
+      "생활과학": 48,
+      "건설": 31,
+      "재료": 24,
+      "기계": 30,
+      "미술": 80,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-07",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "전기·전자·컴퓨터",
+    "rank2_sub": "재료",
+    "rank3_sub": "기계",
+    "scores": {
+      "인문학": 49,
+      "사회과학": 53,
+      "교육": 63,
+      "생활과학": 67,
+      "건설": 72,
+      "재료": 78,
+      "기계": 77,
+      "미술": 60,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-08",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "교육·사회",
+    "rank1_sub": "사회과학",
+    "rank2_sub": "인문학",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 79,
+      "사회과학": 79,
+      "교육": 69,
+      "생활과학": 47,
+      "건설": 42,
+      "재료": 29,
+      "기계": 36,
+      "미술": 60,
+      "음악": 40,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-09",
+    "rank1": "예체능",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "음악",
+    "rank2_sub": "언어·문학",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 52,
+      "사회과학": 55,
+      "교육": 54,
+      "생활과학": 46,
+      "건설": 24,
+      "재료": 23,
+      "기계": 25,
+      "미술": 20,
+      "음악": 100,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "작작곡곡",
+      "실실용용음음악악",
+      "음음악악학학"
+    ]
+  },
+  {
+    "id": "3-08-10",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "건설",
+    "rank2_sub": "교통·수송",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 54,
+      "사회과학": 56,
+      "교육": 49,
+      "생활과학": 65,
+      "건설": 81,
+      "재료": 70,
+      "기계": 72,
+      "미술": 40,
+      "음악": 60,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-11",
+    "rank1": "공학·기술",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "전기·전자·컴퓨터",
+    "rank2_sub": "법학·행정",
+    "rank3_sub": "인문학",
+    "scores": {
+      "인문학": 63,
+      "사회과학": 60,
+      "교육": 56,
+      "생활과학": 44,
+      "건설": 60,
+      "재료": 61,
+      "기계": 56,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-13",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "재료",
+    "rank2_sub": "전기·전자·컴퓨터",
+    "rank3_sub": "화공·고분자·에너지",
+    "scores": {
+      "인문학": 56,
+      "사회과학": 65,
+      "교육": 50,
+      "생활과학": 63,
+      "건설": 75,
+      "재료": 90,
+      "기계": 84,
+      "미술": 40,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-14",
+    "rank1": "교육·사회",
+    "rank2": "공학·기술",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "교통·수송",
+    "rank3_sub": "언어·문학",
+    "scores": {
+      "인문학": 46,
+      "사회과학": 50,
+      "교육": 69,
+      "생활과학": 47,
+      "건설": 44,
+      "재료": 43,
+      "기계": 47,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-15",
+    "rank1": "교육·사회",
+    "rank2": "자연과학",
+    "rank3": "자연과학",
+    "rank1_sub": "교육",
+    "rank2_sub": "화학·생명과학·환경",
+    "rank3_sub": "화학·생명과학·환경",
+    "scores": {
+      "인문학": 40,
+      "사회과학": 38,
+      "교육": 65,
+      "생활과학": 54,
+      "건설": 50,
+      "재료": 51,
+      "기계": 54,
+      "미술": 100,
+      "음악": 40,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-16",
+    "rank1": "의학",
+    "rank2": "의학",
+    "rank3": "공학·기술",
+    "rank1_sub": "간호·보건·약학",
+    "rank2_sub": "의료·의료예과",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 60,
+      "사회과학": 60,
+      "교육": 54,
+      "생활과학": 60,
+      "건설": 55,
+      "재료": 64,
+      "기계": 64,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-17",
+    "rank1": "교육·사회",
+    "rank2": "공학·기술",
+    "rank3": "자연과학",
+    "rank1_sub": "교육",
+    "rank2_sub": "교통·수송",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 41,
+      "사회과학": 44,
+      "교육": 51,
+      "생활과학": 50,
+      "건설": 43,
+      "재료": 43,
+      "기계": 43,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-18",
+    "rank1": "예체능",
+    "rank2": "교육·사회",
+    "rank3": "인문사회",
+    "rank1_sub": "미술",
+    "rank2_sub": "교육",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 45,
+      "사회과학": 49,
+      "교육": 56,
+      "생활과학": 45,
+      "건설": 39,
+      "재료": 38,
+      "기계": 39,
+      "미술": 80,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "디디자자인인",
+      "순순수수미미술술",
+      "응응용용미미술술"
+    ]
+  },
+  {
+    "id": "3-08-19",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "재료",
+    "rank3_sub": "기계",
+    "scores": {
+      "인문학": 61,
+      "사회과학": 68,
+      "교육": 63,
+      "생활과학": 69,
+      "건설": 68,
+      "재료": 74,
+      "기계": 73,
+      "미술": 60,
+      "음악": 60,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-20",
+    "rank1": "공학·기술",
+    "rank2": "자연과학",
+    "rank3": "공학·기술",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "화공·고분자·에너지",
+    "scores": {
+      "인문학": 41,
+      "사회과학": 45,
+      "교육": 45,
+      "생활과학": 49,
+      "건설": 48,
+      "재료": 46,
+      "기계": 47,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-21",
+    "rank1": "공학·기술",
+    "rank2": "공학·기술",
+    "rank3": "자연과학",
+    "rank1_sub": "재료",
+    "rank2_sub": "전기·전자·컴퓨터",
+    "rank3_sub": "수학·물리·천문·지구",
+    "scores": {
+      "인문학": 29,
+      "사회과학": 38,
+      "교육": 36,
+      "생활과학": 49,
+      "건설": 54,
+      "재료": 85,
+      "기계": 76,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-23",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "사회과학",
+    "rank2_sub": "언어·문학",
+    "rank3_sub": "법학·행정",
+    "scores": {
+      "인문학": 68,
+      "사회과학": 79,
+      "교육": 68,
+      "생활과학": 51,
+      "건설": 37,
+      "재료": 33,
+      "기계": 35,
+      "미술": 60,
+      "음악": 40,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-24",
+    "rank1": "공학·기술",
+    "rank2": "자연과학",
+    "rank3": "공학·기술",
+    "rank1_sub": "전기·전자·컴퓨터",
+    "rank2_sub": "수학·물리·천문·지구",
+    "rank3_sub": "기계",
+    "scores": {
+      "인문학": 44,
+      "사회과학": 62,
+      "교육": 55,
+      "생활과학": 62,
+      "건설": 63,
+      "재료": 71,
+      "기계": 73,
+      "미술": 60,
+      "음악": 80,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-25",
+    "rank1": "자연과학",
+    "rank2": "의학",
+    "rank3": "공학·기술",
+    "rank1_sub": "화학·생명과학·환경",
+    "rank2_sub": "의료·의료예과",
+    "rank3_sub": "화공·고분자·에너지",
+    "scores": {
+      "인문학": 44,
+      "사회과학": 56,
+      "교육": 66,
+      "생활과학": 77,
+      "건설": 62,
+      "재료": 66,
+      "기계": 59,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-27",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "경영·경제",
+    "rank2_sub": "법학·행정",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 71,
+      "사회과학": 75,
+      "교육": 44,
+      "생활과학": 75,
+      "건설": 63,
+      "재료": 47,
+      "기계": 62,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-08-28",
+    "rank1": "자연과학",
+    "rank2": "공학·기술",
+    "rank3": "자연과학",
+    "rank1_sub": "수학·물리·천문·지구",
+    "rank2_sub": "재료",
+    "rank3_sub": "화학·생명과학·환경",
+    "scores": {
+      "인문학": 31,
+      "사회과학": 35,
+      "교육": 49,
+      "생활과학": 72,
+      "건설": 66,
+      "재료": 80,
+      "기계": 75,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-09-01",
+    "rank1": "공학·기술",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "교통·수송",
+    "rank2_sub": "사회과학",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 66,
+      "사회과학": 78,
+      "교육": 66,
+      "생활과학": 72,
+      "건설": 66,
+      "재료": 59,
+      "기계": 68,
+      "미술": 60,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-09-02",
+    "rank1": "교육·사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "인문학",
+    "rank3_sub": "인문학",
+    "scores": {
+      "인문학": 65,
+      "사회과학": 55,
+      "교육": 68,
+      "생활과학": 52,
+      "건설": 47,
+      "재료": 45,
+      "기계": 41,
+      "미술": 80,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-09-03",
+    "rank1": "예체능",
+    "rank2": "교육·사회",
+    "rank3": "자연과학",
+    "rank1_sub": "무용·체육",
+    "rank2_sub": "교육",
+    "rank3_sub": "수학·물리·천문·지구",
+    "scores": {
+      "인문학": 43,
+      "사회과학": 48,
+      "교육": 68,
+      "생활과학": 51,
+      "건설": 57,
+      "재료": 60,
+      "기계": 61,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "체체육육"
+    ]
+  },
+  {
+    "id": "3-09-04",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "언어·문학",
+    "rank2_sub": "경영·경제",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 59,
+      "사회과학": 62,
+      "교육": 61,
+      "생활과학": 54,
+      "건설": 20,
+      "재료": 20,
+      "기계": 20,
+      "미술": 40,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-09-05",
+    "rank1": "인문사회",
+    "rank2": "자연과학",
+    "rank3": "인문사회",
+    "rank1_sub": "법학·행정",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "인문학",
+    "scores": {
+      "인문학": 53,
+      "사회과학": 48,
+      "교육": 51,
+      "생활과학": 58,
+      "건설": 30,
+      "재료": 28,
+      "기계": 27,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-09-07",
+    "rank1": "자연과학",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "교통·수송",
+    "rank3_sub": "기계",
+    "scores": {
+      "인문학": 35,
+      "사회과학": 36,
+      "교육": 42,
+      "생활과학": 64,
+      "건설": 52,
+      "재료": 55,
+      "기계": 59,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-09-08",
+    "rank1": "자연과학",
+    "rank2": "의학",
+    "rank3": "교육·사회",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "의료·의료예과",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 56,
+      "사회과학": 59,
+      "교육": 73,
+      "생활과학": 74,
+      "건설": 44,
+      "재료": 38,
+      "기계": 42,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-09-09",
+    "rank1": "예체능",
+    "rank2": "인문사회",
+    "rank3": "인문사회",
+    "rank1_sub": "음악",
+    "rank2_sub": "인문학",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 65,
+      "사회과학": 63,
+      "교육": 63,
+      "생활과학": 60,
+      "건설": 30,
+      "재료": 29,
+      "기계": 27,
+      "미술": 80,
+      "음악": 100,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "실실용용음음악악"
+    ]
+  },
+  {
+    "id": "3-09-10",
+    "rank1": "의학",
+    "rank2": "의학",
+    "rank3": "자연과학",
+    "rank1_sub": "의료·의료예과",
+    "rank2_sub": "간호·보건·약학",
+    "rank3_sub": "생활과학",
+    "scores": {
+      "인문학": 69,
+      "사회과학": 60,
+      "교육": 55,
+      "생활과학": 78,
+      "건설": 52,
+      "재료": 50,
+      "기계": 46,
+      "미술": 40,
+      "음악": 60,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-09-12",
+    "rank1": "의학",
+    "rank2": "자연과학",
+    "rank3": "의학",
+    "rank1_sub": "의료·의료예과",
+    "rank2_sub": "생활과학",
+    "rank3_sub": "간호·보건·약학",
+    "scores": {
+      "인문학": 35,
+      "사회과학": 42,
+      "교육": 49,
+      "생활과학": 59,
+      "건설": 35,
+      "재료": 37,
+      "기계": 34,
+      "미술": 60,
+      "음악": 20,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-09-13",
+    "rank1": "자연과학",
+    "rank2": "교육·사회",
+    "rank3": "인문사회",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "교육",
+    "rank3_sub": "사회과학",
+    "scores": {
+      "인문학": 41,
+      "사회과학": 55,
+      "교육": 56,
+      "생활과학": 65,
+      "건설": 41,
+      "재료": 41,
+      "기계": 40,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-09-14",
+    "rank1": "예체능",
+    "rank2": "교육·사회",
+    "rank3": "인문사회",
+    "rank1_sub": "무용·체육",
+    "rank2_sub": "교육",
+    "rank3_sub": "언어·문학",
+    "scores": {
+      "인문학": 53,
+      "사회과학": 53,
+      "교육": 65,
+      "생활과학": 41,
+      "건설": 21,
+      "재료": 21,
+      "기계": 22,
+      "미술": 40,
+      "음악": 100,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "실실용용음음악악",
+      "무무용용",
+      "방방송송··연연예예"
+    ]
+  },
+  {
+    "id": "3-09-15",
+    "rank1": "공학·기술",
+    "rank2": "자연과학",
+    "rank3": "자연과학",
+    "rank1_sub": "화공·고분자·에너지",
+    "rank2_sub": "수학·물리·천문·지구",
+    "rank3_sub": "수학·물리·천문·지구",
+    "scores": {
+      "인문학": 29,
+      "사회과학": 35,
+      "교육": 43,
+      "생활과학": 47,
+      "건설": 53,
+      "재료": 53,
+      "기계": 50,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-09-16",
+    "rank1": "공학·기술",
+    "rank2": "의학",
+    "rank3": "의학",
+    "rank1_sub": "건설",
+    "rank2_sub": "간호·보건·약학",
+    "rank3_sub": "간호·보건·약학",
+    "scores": {
+      "인문학": 59,
+      "사회과학": 49,
+      "교육": 62,
+      "생활과학": 67,
+      "건설": 72,
+      "재료": 51,
+      "기계": 51,
+      "미술": 60,
+      "음악": 20,
+      "응용예술": 100
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-09-17",
+    "rank1": "자연과학",
+    "rank2": "인문사회",
+    "rank3": "교육·사회",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "언어·문학",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 56,
+      "사회과학": 61,
+      "교육": 69,
+      "생활과학": 70,
+      "건설": 50,
+      "재료": 55,
+      "기계": 52,
+      "미술": 40,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-09-18",
+    "rank1": "예체능",
+    "rank2": "의학",
+    "rank3": "의학",
+    "rank1_sub": "연극·영화",
+    "rank2_sub": "의료·의료예과",
+    "rank3_sub": "간호·보건·약학",
+    "scores": {
+      "인문학": 39,
+      "사회과학": 41,
+      "교육": 58,
+      "생활과학": 48,
+      "건설": 37,
+      "재료": 42,
+      "기계": 40,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "연연극극",
+      "방방송송··연연예예",
+      "게게임임"
+    ]
+  },
+  {
+    "id": "3-09-19",
+    "rank1": "교육·사회",
+    "rank2": "의학",
+    "rank3": "인문사회",
+    "rank1_sub": "교육",
+    "rank2_sub": "간호·보건·약학",
+    "rank3_sub": "법학·행정",
+    "scores": {
+      "인문학": 56,
+      "사회과학": 65,
+      "교육": 75,
+      "생활과학": 59,
+      "건설": 43,
+      "재료": 45,
+      "기계": 47,
+      "미술": 80,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-09-21",
+    "rank1": "자연과학",
+    "rank2": "의학",
+    "rank3": "의학",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "간호·보건·약학",
+    "rank3_sub": "의료·의료예과",
+    "scores": {
+      "인문학": 43,
+      "사회과학": 49,
+      "교육": 52,
+      "생활과학": 68,
+      "건설": 47,
+      "재료": 43,
+      "기계": 43,
+      "미술": 20,
+      "음악": 40,
+      "응용예술": 80
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-09-22",
+    "rank1": "공학·기술",
+    "rank2": "자연과학",
+    "rank3": "공학·기술",
+    "rank1_sub": "재료",
+    "rank2_sub": "화학·생명과학·환경",
+    "rank3_sub": "전기·전자·컴퓨터",
+    "scores": {
+      "인문학": 32,
+      "사회과학": 37,
+      "교육": 38,
+      "생활과학": 64,
+      "건설": 70,
+      "재료": 90,
+      "기계": 77,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-09-23",
+    "rank1": "의학",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "의료·의료예과",
+    "rank2_sub": "교통·수송",
+    "rank3_sub": "교통·수송",
+    "scores": {
+      "인문학": 53,
+      "사회과학": 54,
+      "교육": 67,
+      "생활과학": 69,
+      "건설": 65,
+      "재료": 70,
+      "기계": 67,
+      "미술": 60,
+      "음악": 60,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-09-24",
+    "rank1": "교육·사회",
+    "rank2": "자연과학",
+    "rank3": "자연과학",
+    "rank1_sub": "교육",
+    "rank2_sub": "화학·생명과학·환경",
+    "rank3_sub": "화학·생명과학·환경",
+    "scores": {
+      "인문학": 48,
+      "사회과학": 47,
+      "교육": 72,
+      "생활과학": 53,
+      "건설": 65,
+      "재료": 64,
+      "기계": 62,
+      "미술": 40,
+      "음악": 20,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-09-25",
+    "rank1": "자연과학",
+    "rank2": "교육·사회",
+    "rank3": "인문사회",
+    "rank1_sub": "생활과학",
+    "rank2_sub": "교육",
+    "rank3_sub": "인문학",
+    "scores": {
+      "인문학": 63,
+      "사회과학": 62,
+      "교육": 64,
+      "생활과학": 75,
+      "건설": 42,
+      "재료": 45,
+      "기계": 43,
+      "미술": 60,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-09-26",
+    "rank1": "의학",
+    "rank2": "의학",
+    "rank3": "교육·사회",
+    "rank1_sub": "간호·보건·약학",
+    "rank2_sub": "의료·의료예과",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 49,
+      "사회과학": 56,
+      "교육": 75,
+      "생활과학": 72,
+      "건설": 60,
+      "재료": 56,
+      "기계": 54,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 40
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  },
+  {
+    "id": "3-09-27",
+    "rank1": "예체능",
+    "rank2": "의학",
+    "rank3": "교육·사회",
+    "rank1_sub": "음악",
+    "rank2_sub": "간호·보건·약학",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 41,
+      "사회과학": 43,
+      "교육": 60,
+      "생활과학": 55,
+      "건설": 40,
+      "재료": 41,
+      "기계": 41,
+      "미술": 40,
+      "음악": 60,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "실실용용음음악악"
+    ]
+  },
+  {
+    "id": "3-09-28",
+    "rank1": "예체능",
+    "rank2": "공학·기술",
+    "rank3": "공학·기술",
+    "rank1_sub": "무용·체육",
+    "rank2_sub": "재료",
+    "rank3_sub": "전기·전자·컴퓨터",
+    "scores": {
+      "인문학": 60,
+      "사회과학": 57,
+      "교육": 51,
+      "생활과학": 64,
+      "건설": 61,
+      "재료": 69,
+      "기계": 55,
+      "미술": 40,
+      "음악": 40,
+      "응용예술": 60
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": [
+      "체체육육",
+      "게게임임"
+    ]
+  },
+  {
+    "id": "3-09-29",
+    "rank1": "인문사회",
+    "rank2": "인문사회",
+    "rank3": "교육·사회",
+    "rank1_sub": "언어·문학",
+    "rank2_sub": "경영·경제",
+    "rank3_sub": "교육",
+    "scores": {
+      "인문학": 52,
+      "사회과학": 53,
+      "교육": 54,
+      "생활과학": 44,
+      "건설": 21,
+      "재료": 21,
+      "기계": 24,
+      "미술": 20,
+      "음악": 20,
+      "응용예술": 20
+    },
+    "jinroT": [
+      50,
+      50,
+      50
+    ],
+    "artDetail": []
+  }
+];
+
+/* ================================================================
+   역사 직업 데이터베이스
+================================================================ */
+const HISTORY_JOBS = {
+  '인문사회':[
+    {id:'curator',name:'박물관 큐레이터',icon:'🏛️',
+      desc:'유물·역사 자료를 수집·연구하고 의미 있는 전시를 기획해요.',
+      daily:['유물 조사 및 분류','전시 기획 및 연출','학예 연구 보고서 작성','교육 프로그램 개발'],
+      skills:['역사·고고학·미술사 전공','글쓰기·기획력','외국어 능력'],
+      historyLink:'고조선부터 현대까지의 유물로 시대의 삶과 문화를 해석해요.',
+      activity:'특정 시대 유물을 선정해 전시 스토리를 구성해봐요.'},
+    {id:'historian',name:'역사학 연구원',icon:'📜',
+      desc:'문헌과 사료를 분석해 역사적 사실을 밝히고 논문·책을 씁니다.',
+      daily:['사료 분석 및 해석','학술 논문 작성','연구 발표 및 학회 참가','역사 강의'],
+      skills:['역사학·동양학·서양학 전공','외국어(한문·영어)','논리적 사고'],
+      historyLink:'조선왕조실록, 외교 문서 등 1차 사료를 직접 해독해요.',
+      activity:'조선왕조실록에서 특정 사건을 찾아 현대적 의미를 해석해봐요.'},
+    {id:'guide',name:'문화재 해설사',icon:'🗣️',
+      desc:'유적지·박물관에서 방문객에게 문화재의 역사적 가치를 설명해요.',
+      daily:['현장 해설 및 안내','해설문 작성 및 업데이트','다국어 해설','방문객 질문 응대'],
+      skills:['역사·문화재 지식','소통 능력','다국어 구사'],
+      historyLink:'문화재 현장에서 역사를 살아있는 이야기로 전달해요.',
+      activity:'지역 문화재를 골라 5분 해설 스크립트를 작성해봐요.'},
+    {id:'archivist',name:'기록학자 (아키비스트)',icon:'📁',
+      desc:'국가·기관의 중요 기록물을 수집·보존·관리하며 미래에 전해요.',
+      daily:['기록물 수집 및 분류','디지털화 작업','기록물 보존 처리','열람 서비스 제공'],
+      skills:['기록관리학·역사학 전공','디지털 기술','꼼꼼함'],
+      historyLink:'조선왕조실록, 외교 문서 원본이 기록학자의 손에서 보존돼요.',
+      activity:'학교 10년 전 기록을 수집해 아카이브 기획안을 써봐요.'},
+    {id:'policy',name:'역사·문화 정책 연구원',icon:'📋',
+      desc:'문화유산 보호·활용 정책을 기획하고 제도 개선을 연구해요.',
+      daily:['정책 조사 및 기획','보고서 작성','관련 기관 협업','해외 사례 벤치마킹'],
+      skills:['행정학·역사학·문화정책학 전공','기획·분석력','글쓰기'],
+      historyLink:'국보 지정 기준, 세계유산 등재 전략을 직접 설계해요.',
+      activity:'우리나라 세계문화유산 1곳을 골라 등재 이유를 조사해봐요.'},
+  ],
+  '자연과학':[
+    {id:'conservation',name:'문화재 보존과학자',icon:'🧪',
+      desc:'화학·물리 지식으로 손상된 유물을 분석하고 복원·보존해요.',
+      daily:['유물 성분 분석','복원 처리 작업','보존 상태 모니터링','연구 보고서 작성'],
+      skills:['화학·재료공학·고고학 전공','실험 능력','세밀한 손기술'],
+      historyLink:'고대 청동기, 목기, 섬유가 수천 년을 견디도록 과학으로 지켜요.',
+      activity:'녹슨 동전의 보존 방법을 조사하고 실험 계획을 세워봐요.'},
+    {id:'archaeochemist',name:'고고화학자',icon:'⚗️',
+      desc:'고대 유물에서 추출한 물질을 분석해 당시의 생활·교역을 밝혀요.',
+      daily:['유물 샘플 채취 및 분석','DNA·동위원소 분석','탄소 연대 측정','논문 작성'],
+      skills:['화학·생물학·고고학 전공','분석 기기 활용','연구 방법론'],
+      historyLink:'청동기 원료 산지와 교역 경로를 화학으로 추적해요.',
+      activity:'탄소 연대법 원리를 조사하고 적용 유물 사례를 알아봐요.'},
+    {id:'geohistorian',name:'역사 지리학자',icon:'🗺️',
+      desc:'지형·기후·자원 등 자연환경이 역사 흐름에 미친 영향을 연구해요.',
+      daily:['고지도 분석','GIS 활용','현장 조사','논문 및 보고서 작성'],
+      skills:['지리학·역사학 전공','GIS 프로그램','데이터 분석'],
+      historyLink:'왜 문명은 강가에서 시작했는지, 한반도 삼국의 수도 입지를 연구해요.',
+      activity:'한반도 지형도를 보며 삼국시대 수도 선택 이유를 분석해봐요.'},
+    {id:'digital_analyst',name:'디지털 문화재 분석가',icon:'🔬',
+      desc:'3D 스캔·AI 이미지 분석으로 육안으로 보기 어려운 유물 정보를 해독해요.',
+      daily:['유물 3D 스캐닝','AI 이미지 분석','손상 부위 판독','디지털 DB 구축'],
+      skills:['물리학·컴퓨터공학·고고학 전공','영상처리 기술','데이터 분석'],
+      historyLink:'적외선·X선으로 그림 밑 밑그림, 문서의 지워진 글씨를 복원해요.',
+      activity:'X선으로 분석한 명화 사례를 찾아 발표 자료를 만들어봐요.'},
+  ],
+  '공학·기술':[
+    {id:'restoration_arch',name:'문화재 복원 건축가',icon:'🏗️',
+      desc:'무너지거나 훼손된 고건축물을 역사 고증을 바탕으로 복원해요.',
+      daily:['고문헌 자료 조사','3D 모델링 및 설계','복원 공사 감리','보존 계획 수립'],
+      skills:['건축학·문화재학 전공','CAD·3D 모델링','역사·구조 지식'],
+      historyLink:'수원화성, 경복궁 등 역사 건물을 되살리는 일에 참여해요.',
+      activity:'경복궁 근정전 건축 구조를 조사하고 특징을 도식화해봐요.'},
+    {id:'digital_heritage',name:'디지털 헤리티지 전문가',icon:'💻',
+      desc:'문화유산을 3D·VR·AR 등 디지털 기술로 가상 공간에 재현해요.',
+      daily:['3D 스캔 및 모델링','VR/AR 콘텐츠 제작','디지털 아카이브 구축','전시 기술 기획'],
+      skills:['컴퓨터공학·영상학 전공','3D 프로그램','기획·스토리텔링'],
+      historyLink:'소실된 황룡사, 접근 불가 유적을 누구나 탐험하게 해줘요.',
+      activity:'황룡사를 VR로 재현한다면 어떤 장면을 담을지 기획해봐요.'},
+    {id:'arvr_dev',name:'역사 AR·VR 콘텐츠 개발자',icon:'🥽',
+      desc:'역사적 장면을 실감나게 체험할 수 있는 AR/VR 게임·콘텐츠를 만들어요.',
+      daily:['역사 자료 조사·기획','게임 엔진(Unity) 개발','AR·VR 테스트','역사 자문 협업'],
+      skills:['컴퓨터공학·게임학 전공','Unity·Unreal 활용','역사 지식'],
+      historyLink:'임진왜란 해전을 VR로, 조선 시장을 AR로 체험하게 해요.',
+      activity:'내가 만들고 싶은 역사 VR 장면을 스토리보드로 그려봐요.'},
+    {id:'traditional_arch',name:'고건축 연구원',icon:'🏯',
+      desc:'전통 목조 건축의 구조·기법을 연구하고 재현·보급해요.',
+      daily:['고건축 실측 조사','전통 구조 분석','복원 자료 작성','전통 목수 기술 연구'],
+      skills:['건축학·목조건축 전공','실측·제도 능력','역사·공예 관심'],
+      historyLink:'한옥 기둥이 못 없이 결합되는 원리, 처마 곡선의 과학적 비밀을 연구해요.',
+      activity:'한옥 기와지붕 구조를 조사하고 현대 건축 응용 사례를 찾아봐요.'},
+  ],
+  '예체능':[
+    {id:'gugak',name:'국악 연구원·전통음악 보존가',icon:'🎵',
+      desc:'판소리·가야금·아악 등 전통 음악을 연구·기록하고 다음 세대에 전해요.',
+      daily:['전통음악 채보 및 분석','악보 아카이브 구축','공연 기획','후진 양성'],
+      skills:['국악·음악학 전공','악기 연주 능력','음악 이론'],
+      historyLink:'세종 때 정비된 아악부터 민중의 판소리까지 음악으로 역사를 들어요.',
+      activity:'종묘제례악과 현대 음악의 차이를 비교 분석해봐요.'},
+    {id:'docu_composer',name:'역사 다큐 음악감독',icon:'🎬',
+      desc:'역사 다큐나 드라마에서 시대적 분위기를 살리는 음악을 작곡·편집해요.',
+      daily:['시대별 음악 자료 조사','배경음악 작곡·편곡','감독과 협업','음향 믹싱'],
+      skills:['작곡·음악학 전공','편곡·미디 제작','역사·영상 감각'],
+      historyLink:'고려가요 선율을 현대 오케스트라로 편곡해 드라마 정서를 살려요.',
+      activity:'좋아하는 역사 장면에 어울리는 음악을 선정하고 이유를 설명해봐요.'},
+    {id:'costume_prop',name:'역사 의상·소품 전문가',icon:'👘',
+      desc:'드라마·영화·전시용 역사 의상과 소품을 고증하고 제작해요.',
+      daily:['문헌·회화 자료 조사','의상 설계 및 제작','소품 제작·감수','촬영 현장 스타일링'],
+      skills:['의상디자인·섬유공학 전공','바느질·제작 기술','역사 고증 능력'],
+      historyLink:'조선 왕비 예복의 색과 문양 하나하나에 역사적 의미가 담겨 있어요.',
+      activity:'조선 관리 관복 색이 품계에 따라 어떻게 달라지는지 조사해봐요.'},
+    {id:'craft',name:'전통 공예가',icon:'🏺',
+      desc:'도자기·나전칠기·한지 등 전통 기법을 이어받아 작품을 만들고 보급해요.',
+      daily:['전통 기법 연습 및 연구','공예품 제작','전시 참여','공예 교육'],
+      skills:['공예·미술 전공','전통 기법 습득','손기술'],
+      historyLink:'고려청자의 비색, 조선백자의 순백은 당시 미의식과 기술의 결정체예요.',
+      activity:'고려청자와 조선백자의 차이를 조사하고 시대 배경과 연결해봐요.'},
+    {id:'docu_director',name:'역사 다큐멘터리 감독',icon:'🎥',
+      desc:'역사적 사건이나 인물을 영상으로 재구성해 대중에게 전달해요.',
+      daily:['역사 자료 조사 및 기획','촬영·편집 감독','역사 전문가 섭외·인터뷰','방송·OTT 협업'],
+      skills:['영화·방송학 전공','영상 제작 기술','스토리텔링·역사 지식'],
+      historyLink:'재연, 유물, 증언을 엮어 역사를 생생한 이야기로 만들어요.',
+      activity:'역사 다큐 1편을 보고 연출 기법(재연, 인터뷰, 자료화면)을 분석해봐요.'},
+    {id:'content_designer',name:'역사 콘텐츠 디자이너',icon:'🎨',
+      desc:'역사 내용을 인포그래픽·웹툰·SNS 콘텐츠로 시각화해 대중과 소통해요.',
+      daily:['역사 자료 조사 및 시각화 기획','그래픽·일러스트 제작','SNS 운영','출판·전시 디자인'],
+      skills:['시각디자인·일러스트 전공','그래픽 툴(Illustrator 등)','역사 지식'],
+      historyLink:'세종대왕 업적을 인포그래픽으로, 삼국통일 과정을 웹툰으로 만들어요.',
+      activity:'좋아하는 역사 사건을 한 장 인포그래픽으로 스케치해봐요.'},
+  ],
+  '교육·사회':[
+    {id:'teacher',name:'역사 교사',icon:'👩‍🏫',
+      desc:'중·고등학생에게 역사를 가르치고 창의적인 수업을 설계해요.',
+      daily:['수업 준비 및 진행','교육과정 연구','학생 상담','역사 체험 학습 기획'],
+      skills:['역사교육·사학과 전공','교직 이수','소통 능력'],
+      historyLink:'학생들이 역사를 단순 암기가 아닌 삶의 지혜로 느끼게 안내해요.',
+      activity:'내가 가장 재미있게 배웠던 역사 수업을 분석하고 이유를 적어봐요.'},
+    {id:'museum_educator',name:'박물관 교육사',icon:'📖',
+      desc:'박물관에서 어린이·청소년·일반인을 위한 교육 프로그램을 기획하고 진행해요.',
+      daily:['교육 프로그램 개발','체험 워크숍 진행','교재·자료 제작','학교 연계 프로그램 운영'],
+      skills:['교육학·역사학 전공','교육 프로그램 설계','소통·퍼실리테이션'],
+      historyLink:'유물을 직접 만지고 체험하며 역사를 느끼게 하는 교육을 설계해요.',
+      activity:'국립중앙박물관 어린이 교육 프로그램을 조사하고 기획 의도를 분석해봐요.'},
+    {id:'history_creator',name:'역사 크리에이터',icon:'📱',
+      desc:'YouTube·SNS에서 역사 지식을 재미있게 풀어 대중에게 전달해요.',
+      daily:['콘텐츠 기획 및 촬영','스크립트 작성','영상 편집','댓글·팬 소통'],
+      skills:['역사 지식','영상 제작·편집','스토리텔링·소통 능력'],
+      historyLink:'딱딱한 역사를 짧고 재미있는 영상으로 만들어 역사 대중화에 앞장서요.',
+      activity:'10분짜리 역사 영상 콘텐츠를 기획하고 구성안(목차)을 작성해봐요.'},
+    {id:'tour_planner',name:'역사 관광 가이드·여행 기획자',icon:'✈️',
+      desc:'역사 유적지를 중심으로 한 여행 상품을 기획하고 현장 안내를 해요.',
+      daily:['역사 관광 코스 개발','여행 상품 기획·홍보','현장 해설 가이드','외국인 관광객 통역'],
+      skills:['관광학·역사학 전공','외국어 능력','서비스·소통 마인드'],
+      historyLink:'경복궁, 불국사, 판문점 등 역사 현장을 살아있는 교과서로 만들어요.',
+      activity:'우리 지역 역사 명소 3곳을 골라 하루 여행 코스를 설계해봐요.'},
+    {id:'cultural_official',name:'문화재 행정 공무원',icon:'🏢',
+      desc:'문화재 보호 정책을 수립하고 예산·관리·법 집행 업무를 담당해요.',
+      daily:['문화재 보호 정책 기획','현장 조사 및 지도·감독','예산 집행 관리','민원 처리'],
+      skills:['행정학·역사학 전공','공무원 시험','법령 이해'],
+      historyLink:'국보·보물 지정, 세계유산 등재 업무를 통해 문화재를 지켜요.',
+      activity:'우리 지역 문화재를 조사하고 보호·활용 방안을 제안해봐요.'},
+  ],
+  '의학':[
+    {id:'medical_historian',name:'의학사 연구원',icon:'⚕️',
+      desc:'고대부터 현대까지 의학의 역사적 발전 과정을 연구해요.',
+      daily:['의학 고문서 분석','전통 의서 해독','의학사 논문 작성','의료 박물관 협업'],
+      skills:['의학·의사학 전공','한문·고어 독해','연구 능력'],
+      historyLink:'동의보감, 향약집성방 등 조선 의서를 분석해 전통의학의 가치를 밝혀요.',
+      activity:'동의보감이 유네스코 세계기록유산인 이유를 조사해봐요.'},
+    {id:'traditional_med',name:'전통의학 연구원',icon:'🌿',
+      desc:'한의학·전통 치유 방식을 현대 과학으로 검증하고 발전시켜요.',
+      daily:['전통 처방 임상 연구','약재 성분 분석','논문 작성','한의학 국제화 연구'],
+      skills:['한의학·생물학 전공','실험·임상 능력','역사적 의학 지식'],
+      historyLink:'허준이 기록한 수백 종 약재 처방이 현대 신약 개발의 실마리가 돼요.',
+      activity:'한방 약재 중 현대 연구로 효능이 입증된 사례를 조사해봐요.'},
+  ],
+};
+
+/* ================================================================
+   진행 단계 정의
+================================================================ */
+const STEPS = [
+  {label:'학번 입력',   icon:'🙋'},
+  {label:'계열 확인',   icon:'📊'},
+  {label:'직업 탐색',   icon:'🏛️'},
+  {label:'심층 탐구',   icon:'🔍'},
+  {label:'기획서 작성', icon:'✏️'},
+  {label:'완성 & 출력', icon:'🎉'},
+];
+
+/* ================================================================
+   앱 상태
+================================================================ */
+let currentStep = -1;
+let selectedStudent = null;
+let selectedJob = null;
+let exhibitPlan = {};
+let planQ = 0; // 기획서 질문 순서 (0~3)
+
+const GYEOL_COLOR = {
+  '인문사회':'#5B78C4','자연과학':'#2E9E6B','공학·기술':'#E07B2A',
+  '예체능':'#C44A8E','교육·사회':'#2BAAB1','의학':'#D44B4B','기타':'#888',
+};
+
+/* ================================================================
+   UI 유틸리티
+================================================================ */
+const chatWindow = document.getElementById('chatWindow');
+const sidBar     = document.getElementById('sidBar');
+const textBar    = document.getElementById('textInputBar');
+const userInput  = document.getElementById('userInput');
+
+function scrollToBottom(smooth=true){
+  chatWindow.scrollTo({top:chatWindow.scrollHeight, behavior:smooth?'smooth':'auto'});
+}
+
+chatWindow.addEventListener('scroll',()=>{
+  const btn=document.getElementById('newMsgBtn');
+  const near=chatWindow.scrollHeight-chatWindow.scrollTop-chatWindow.clientHeight<60;
+  btn.style.display=near?'none':'block';
+});
+
+function showInput(type){
+  sidBar.classList.add('hidden');
+  textBar.classList.add('hidden');
+  if(type==='sid') sidBar.classList.remove('hidden');
+  else if(type==='text') textBar.classList.remove('hidden');
+}
+
+function addMsg(text,type='bot',wide=false){
+  const wrap=document.createElement('div');
+  if(type==='bot'){
+    wrap.className='bot-row';
+    wrap.innerHTML=`<div class="bot-avatar">🧭</div>
+      <div class="bubble bot${wide?' wide':''}">${text}</div>`;
+  } else {
+    wrap.innerHTML=`<div class="bubble user">${text}</div>`;
+    wrap.style.display='flex';wrap.style.justifyContent='flex-end';
+  }
+  chatWindow.appendChild(wrap);
+  setTimeout(scrollToBottom,50);
+  return wrap;
+}
+
+function addNode(el){
+  chatWindow.appendChild(el);
+  setTimeout(scrollToBottom,50);
+}
+
+function addQuickReplies(replies, onSelect){
+  const wrap=document.createElement('div');
+  wrap.className='quick-replies';
+  replies.forEach(r=>{
+    const btn=document.createElement('button');
+    btn.className='qr-btn'+(r.ghost?' ghost':'');
+    btn.textContent=r.label||r;
+    btn.onclick=()=>{wrap.remove();onSelect(r.value||r.label||r,r);};
+    wrap.appendChild(btn);
+  });
+  chatWindow.appendChild(wrap);
+  setTimeout(scrollToBottom,50);
+}
+
+// 타이핑 효과 (delay ms 후 메시지)
+function typeMsg(text,delay=0,wide=false){
+  return new Promise(res=>{
+    setTimeout(()=>{addMsg(text,'bot',wide);res();},delay);
+  });
+}
+
+/* ================================================================
+   단계 바 업데이트
+================================================================ */
+function updateSteps(active){
+  currentStep=active;
+  const list=document.getElementById('stepsList');
+  list.innerHTML='';
+  STEPS.forEach((s,i)=>{
+    const div=document.createElement('div');
+    div.className='step-item'+(i<active?' done':i===active?' active':'');
+    div.innerHTML=`<span class="si-icon">${s.icon}</span><span class="si-label">${s.label}</span>`;
+    list.appendChild(div);
+  });
+}
+
+function showSideReadiness(jinroT){
+  const wrap=document.getElementById('spReadiness');
+  const bars=document.getElementById('spReadinessBars');
+  wrap.classList.remove('hidden');
+  const labels=['자기이해','진로이해','진로탐색'];
+  bars.innerHTML=labels.map((l,i)=>`
+    <div class="sp-bar-row">
+      <span class="sp-bar-label">${l}</span>
+      <div class="sp-bar"><div class="sp-bar-fill" style="width:${jinroT[i]}%"></div></div>
+    </div>`).join('');
+}
+
+/* ================================================================
+   계열 결과 카드
+================================================================ */
+function buildResultCard(s){
+  const rankColor=r=>GYEOL_COLOR[r]||'#888';
+  const artHtml=s.artDetail&&s.artDetail.length>0
+    ?`<div class="art-tags">${s.artDetail.map(d=>`<span class="art-tag">🎵 ${d}</span>`).join('')}</div>`:'';
+
+  // 대계열별 대표 점수 (예체능은 art_max 사용)
+  const bigGyeol=[
+    {name:'인문사회',keys:['언어문학','인문학','경영경제','법학행정','사회과학']},
+    {name:'자연과학',keys:['농림수산','화학생명과학환경','생활과학','수학물리천문지구']},
+    {name:'공학·기술',keys:['전기전자컴퓨터','건설','산업안전','재료','기계','화공고분자에너지','교통수송']},
+    {name:'예체능',keys:['미술','음악','무용체육','연극영화','응용예술']},
+    {name:'교육·사회',keys:['교육']},
+  ];
+  const barsHtml=bigGyeol.map(g=>{
+    const vals=g.keys.map(k=>s.scores[k]||0);
+    const max=Math.max(...vals);
+    const col=rankColor(g.name);
+    return `<div class="gyeol-row">
+      <span class="gyeol-row-label">${g.name}</span>
+      <div class="gyeol-bar-track">
+        <div class="gyeol-bar-fill" style="width:${max}%;background:${col}"></div>
+      </div>
+      <span class="gyeol-val">${max}</span>
+    </div>`;
+  }).join('');
+
+  const rdHtml=['자기이해','진로이해','진로탐색'].map((l,i)=>`
+    <div class="readiness-row">
+      <span class="readiness-label">${l}</span>
+      <div class="readiness-bar">
+        <div class="readiness-fill" style="width:${s.jinroT[i]}%"></div>
+      </div>
+      <span class="readiness-val">T${s.jinroT[i]}</span>
+    </div>`).join('');
+
+  const card=document.createElement('div');
+  card.className='result-card wide';
+  card.innerHTML=`
+    <div class="rc-title">📊 교과계열탐색검사(SSGI-2) 결과</div>
+    <div class="rank-badges">
+      <span class="rank-badge r1" style="background:${rankColor(s.rank1)}">1순위 ${s.rank1} (${s.rank1_sub})</span>
+      <span class="rank-badge r2" style="background:${rankColor(s.rank2)}">2순위 ${s.rank2} (${s.rank2_sub})</span>
+      <span class="rank-badge r3">3순위 ${s.rank3} (${s.rank3_sub})</span>
+    </div>
+    <div class="gyeol-section">
+      <div class="gyeol-section-title">계열별 최고 적합도</div>
+      ${barsHtml}
+    </div>
+    <div class="readiness-section">
+      <div class="gyeol-section-title">진로 준비도 T점수</div>
+      ${rdHtml}
+      ${artHtml}
+    </div>`;
+
+  addNode(card);
+}
+
+/* ================================================================
+   직업 카드 목록
+================================================================ */
+function buildJobCards(gyeol){
+  let jobs=HISTORY_JOBS[gyeol];
+  if(!jobs||jobs.length===0){
+    // fallback: 인문사회
+    jobs=HISTORY_JOBS['인문사회'];
+  }
+  const grid=document.createElement('div');
+  grid.className='job-cards';
+  jobs.forEach(j=>{
+    const card=document.createElement('div');
+    card.className='job-card';
+    card.innerHTML=`<div class="jc-icon">${j.icon}</div>
+      <div class="jc-name">${j.name}</div>
+      <div class="jc-desc">${j.desc}</div>`;
+    card.onclick=()=>onJobSelected(j);
+    grid.appendChild(card);
+  });
+  addNode(grid);
+}
+
+/* ================================================================
+   직업 상세 카드
+================================================================ */
+function buildJobDetail(j){
+  const div=document.createElement('div');
+  div.className='job-detail';
+  div.innerHTML=`
+    <div class="jd-header">
+      <div class="jd-icon">${j.icon}</div>
+      <div class="jd-name">${j.name}</div>
+    </div>
+    <div class="jd-section">
+      <div class="jd-section-title">🗂️ 하는 일</div>
+      <ul>${j.daily.map(d=>`<li>${d}</li>`).join('')}</ul>
+    </div>
+    <div class="jd-section">
+      <div class="jd-section-title">🏛️ 역사와의 연결고리</div>
+      <div class="jd-link-box">${j.historyLink}</div>
+    </div>
+    <div class="jd-section">
+      <div class="jd-section-title">📝 역사 연계 활동 제안</div>
+      <div class="jd-activity">💡 ${j.activity}</div>
+    </div>
+    <div class="jd-section">
+      <div class="jd-section-title">🎓 필요 역량·전공</div>
+      <ul>${j.skills.map(s=>`<li>${s}</li>`).join('')}</ul>
+    </div>`;
+  addNode(div);
+}
+
+/* ================================================================
+   전시 기획서 완성 카드
+================================================================ */
+function buildExhibitCard(job, plan){
+  const sections=(plan.sections||'').split(/[,\n]+/).map(s=>s.trim()).filter(Boolean);
+  const secHtml=sections.slice(0,3).map((s,i)=>`
+    <div class="ec-section-box">
+      <div class="ec-section-num">섹션 ${i+1}</div>
+      <div class="ec-section-text">${s}</div>
+    </div>`).join('');
+
+  const card=document.createElement('div');
+  card.className='exhibit-card';
+  card.innerHTML=`
+    <div class="ec-header">
+      <div class="ec-header-title">📋 역사 진로 큐레이터 전시 기획서</div>
+      <div class="ec-header-sub">선택 직업: ${job.icon} ${job.name} | 학번: ${selectedStudent.id}</div>
+    </div>
+    <div class="ec-field">
+      <div class="ec-field-label">전시 제목</div>
+      <div class="ec-field-value" style="font-size:1rem;font-weight:700;color:var(--primary-d)">
+        ${plan.title}</div>
+    </div>
+    <div class="ec-field">
+      <div class="ec-field-label">직업 선택 이유</div>
+      <div class="ec-field-value">${plan.reason}</div>
+    </div>
+    <div class="ec-field">
+      <div class="ec-field-label">관람객 소개 메시지</div>
+      <div class="ec-field-value">${plan.message}</div>
+    </div>
+    <div class="ec-field">
+      <div class="ec-field-label">전시 섹션 구성</div>
+      <div class="ec-sections">${secHtml}</div>
+    </div>
+    <button class="print-btn" onclick="printPlan()">🖨️ 기획서 인쇄하기</button>`;
+  addNode(card);
+
+  // 인쇄용 복사
+  document.getElementById('printArea').innerHTML=`
+    <div style="padding:40px;font-family:inherit;max-width:700px;margin:0 auto;">
+      <h1 style="text-align:center;color:#7C6EAF;font-size:1.4rem;margin-bottom:8px">
+        📋 역사 진로 큐레이터 전시 기획서</h1>
+      <p style="text-align:center;color:#888;margin-bottom:24px;font-size:.9rem">
+        직업: ${job.icon} ${job.name} | 학번: ${selectedStudent.id}</p>
+      <table style="width:100%;border-collapse:collapse">
+        ${[['전시 제목', `<strong>${plan.title}</strong>`],
+           ['직업 선택 이유', plan.reason],
+           ['관람객 소개 메시지', plan.message],
+           ['섹션 구성', sections.slice(0,3).map((s,i)=>`<b>섹션${i+1}:</b> ${s}`).join('<br>')]
+          ].map(([k,v])=>`
+          <tr>
+            <td style="padding:10px;background:#F0EEF9;border:1px solid #ddd;
+              width:30%;font-weight:700;font-size:.85rem;vertical-align:top">${k}</td>
+            <td style="padding:10px;border:1px solid #ddd;font-size:.9rem">${v}</td>
+          </tr>`).join('')}
+      </table>
+    </div>`;
+}
+
+function printPlan(){
+  window.print();
+}
+
+/* ================================================================
+   미니 퀴즈 (검사 결과 없는 학생용)
+================================================================ */
+const MINI_QUIZ=[
+  {q:'역사 수업에서 가장 흥미로운 활동은?',
+   opts:[
+     {label:'📜 문헌·자료 분석하기',gyeol:'인문사회'},
+     {label:'🔬 유물·유적 과학적으로 조사하기',gyeol:'자연과학'},
+     {label:'🏗️ 건축물·유물 복원하기',gyeol:'공학·기술'},
+     {label:'🎨 역사 예술·공연 탐구하기',gyeol:'예체능'},
+     {label:'👩‍🏫 역사를 사람들에게 알리기',gyeol:'교육·사회'},
+   ]},
+  {q:'평소 내가 가장 즐겨 하는 것은?',
+   opts:[
+     {label:'📚 책 읽기·글쓰기',gyeol:'인문사회'},
+     {label:'🧪 실험·탐구·관찰',gyeol:'자연과학'},
+     {label:'⚙️ 만들기·코딩·설계',gyeol:'공학·기술'},
+     {label:'🎵 음악·그림·영상',gyeol:'예체능'},
+     {label:'🗣️ 발표·가르치기·봉사',gyeol:'교육·사회'},
+   ]},
+  {q:'미래 직업을 고를 때 가장 중요한 것은?',
+   opts:[
+     {label:'💡 지식을 쌓고 연구하는 일',gyeol:'인문사회'},
+     {label:'🔭 과학·자연을 탐구하는 일',gyeol:'자연과학'},
+     {label:'🛠️ 기술로 문제를 해결하는 일',gyeol:'공학·기술'},
+     {label:'🌟 창의성을 표현하는 일',gyeol:'예체능'},
+     {label:'🤝 사람들과 함께 성장하는 일',gyeol:'교육·사회'},
+   ]},
+];
+
+let quizScores={};
+let quizIdx=0;
+let quizStudentId='';
+
+function startMiniQuiz(id){
+  quizStudentId=id;
+  quizScores={};
+  quizIdx=0;
+  updateSteps(1);
+  addMsg('검사 결과를 찾지 못했어. 😊<br>대신 <strong>3가지 질문</strong>으로 나의 계열을 파악해볼게!');
+  setTimeout(()=>showQuizQ(),600);
+}
+
+function showQuizQ(){
+  if(quizIdx>=MINI_QUIZ.length){finishMiniQuiz();return;}
+  const q=MINI_QUIZ[quizIdx];
+  addMsg(`<strong>Q${quizIdx+1}.</strong> ${q.q}`);
+  addQuickReplies(q.opts.map(o=>({label:o.label,value:o.gyeol})),v=>{
+    quizScores[v]=(quizScores[v]||0)+1;
+    addMsg(MINI_QUIZ[quizIdx].opts.find(o=>o.gyeol===v).label,'user');
+    quizIdx++;
+    setTimeout(showQuizQ,300);
+  });
+}
+
+function finishMiniQuiz(){
+  // 가장 높은 점수 계열 선택
+  const rank1=Object.entries(quizScores).sort((a,b)=>b[1]-a[1])[0][0];
+  // 임시 student 객체 생성 (퀴즈 기반)
+  selectedStudent={
+    id: quizStudentId,
+    rank1: rank1,
+    rank1_sub: rank1,
+    rank2: '미확인', rank2_sub:'미확인',
+    rank3: '미확인', rank3_sub:'미확인',
+    scores:{},
+    jinroT:[50,50,50],
+    artDetail:[],
+    fromQuiz: true,
+  };
+  addMsg(`퀴즈 결과, <strong>${rank1}</strong> 계열이 잘 맞을 것 같아! 🎯<br>
+    <small>※ 이 결과는 간단한 퀴즈 기반이야. 검사 결과지가 있다면 선생님께 확인해봐!</small>`);
+  setTimeout(()=>{
+    addMsg(`<strong>${rank1}</strong> 계열의 역사 관련 직업을 탐색해볼까? 🏛️`);
+    addQuickReplies(['직업 탐색하기! 🔍'],()=>step2_showJobs());
+  },800);
+}
+
+/* ================================================================
+   이벤트 핸들러
+================================================================ */
+function onSidSubmit(){
+  const cls=document.getElementById('sidClass').value;
+  const num=parseInt(document.getElementById('sidNum').value);
+  if(!num||num<1||num>45){addMsg('번호를 올바르게 입력해줘! (1~45)','bot');return;}
+  const id=`3-${cls}-${String(num).padStart(2,'0')}`;
+  const student=STUDENT_DATA_3.find(s=>s.id===id);
+  addMsg(`${cls.replace(/^0/,'')}반 ${num}번`,'user');
+  showInput('none');
+  if(!student){
+    startMiniQuiz(id);
+    return;
+  }
+  selectedStudent=student;
+  step1_showResult();
+}
+
+let pendingTextHandler=null;
+function onSend(){
+  const text=userInput.value.trim();
+  if(!text)return;
+  userInput.value='';
+  addMsg(text,'user');
+  if(pendingTextHandler){pendingTextHandler(text);pendingTextHandler=null;}
+}
+
+function waitText(cb){
+  showInput('text');
+  pendingTextHandler=cb;
+}
+
+function onJobSelected(job){
+  selectedJob=job;
+  addMsg(job.name,'user');
+  step3_showJobDetail(job);
+}
+
+/* ================================================================
+   단계 진행 로직
+================================================================ */
+async function step0_welcome(){
+  updateSteps(0);
+  await typeMsg('안녕! 나는 <strong>역나</strong>야 🧭<br>역사 진로 큐레이터 활동을 함께할 안내봇이야!');
+  await typeMsg('교과계열탐색검사(SSGI-2) 결과를 바탕으로<br>나에게 맞는 <strong>역사 관련 직업</strong>을 탐색하고<br><strong>전시 기획서</strong>를 작성해볼 거야. 📋', 600);
+  await typeMsg('먼저 <strong>반</strong>과 <strong>번호</strong>를 입력해줘!', 1000);
+  showInput('sid');
+}
+
+function step1_showResult(){
+  updateSteps(1);
+  const s=selectedStudent;
+  addMsg(`✅ <strong>${s.id}</strong> 학생의 검사 결과를 가져왔어!`);
+  setTimeout(()=>{
+    buildResultCard(s);
+    showSideReadiness(s.jinroT);
+    setTimeout(()=>{
+      addMsg(`1순위 계열은 <strong>${s.rank1}</strong> (${s.rank1_sub}) 이구나! 💡`);
+      addQuickReplies(['역사 직업 탐색하기! 🔍'],()=>step2_showJobs());
+    },700);
+  },500);
+}
+
+function step2_showJobs(){
+  updateSteps(2);
+  const rank=selectedStudent.rank1;
+  addMsg(`<strong>${rank}</strong> 계열에서 역사와 연결된 직업들이야! 관심 있는 걸 골라봐 👇`);
+  setTimeout(()=>buildJobCards(rank),400);
+}
+
+function step3_showJobDetail(job){
+  updateSteps(3);
+  addMsg(`<strong>${job.icon} ${job.name}</strong>! 아주 멋진 선택이야. 자세히 알아볼게~`);
+  setTimeout(()=>{
+    buildJobDetail(job);
+    setTimeout(()=>{
+      addMsg('이 직업으로 <strong>전시 기획서</strong>를 써볼까? 🖊️');
+      addQuickReplies(
+        ['전시 기획서 쓸게요! ✏️',{label:'다른 직업 볼게요 🔄',value:'back',ghost:true}],
+        (v)=>{
+          if(v==='back'){step2_showJobs();}
+          else{step4_writePlan();}
+        }
+      );
+    },800);
+  },500);
+}
+
+function step4_writePlan(){
+  updateSteps(4);
+  exhibitPlan={};
+  planQ=0;
+  addMsg('좋아! 총 4가지 질문에 답하면 전시 기획서가 완성돼. ✨<br>천천히 생각하며 써봐!');
+  setTimeout(()=>askPlanQ(),600);
+}
+
+const PLAN_QUESTIONS=[
+  {key:'reason', q:'❓ Q1. <strong>이 직업</strong>에 관심을 갖게 된 이유는 뭐야?<br><small>(나의 계열·관심사와 연결해서 써봐)</small>'},
+  {key:'title',  q:'❓ Q2. 전시 <strong>제목</strong>을 정해봐!<br><small>(예: "소리로 살아나는 역사", "붓으로 그린 시간")</small>'},
+  {key:'message',q:'❓ Q3. 관람객에게 전할 <strong>소개 메시지</strong>를 써봐.<br><small>(이 전시를 통해 무엇을 느끼길 바라는지)</small>'},
+  {key:'sections',q:'❓ Q4. 전시 <strong>섹션 구성</strong>을 3개 적어줘.<br><small>(콤마나 줄바꿈으로 구분, 예: 조선 음악의 역사, 전통 악기 체험, 현대 국악 공연)</small>'},
+];
+
+function askPlanQ(){
+  if(planQ>=PLAN_QUESTIONS.length){step5_showResult();return;}
+  const {q,key}=PLAN_QUESTIONS[planQ];
+  addMsg(q);
+  waitText(text=>{
+    exhibitPlan[key]=text;
+    planQ++;
+    setTimeout(()=>{
+      if(planQ<PLAN_QUESTIONS.length){
+        addMsg('좋아! 다음 질문이야. 😊');
+        setTimeout(askPlanQ,400);
+      } else {
+        step5_showResult();
+      }
+    },300);
+  });
+}
+
+function step5_showResult(){
+  updateSteps(5);
+  showInput('none');
+  addMsg('🎉 <strong>전시 기획서가 완성됐어!</strong> 정말 잘 썼어~');
+  setTimeout(()=>{
+    buildExhibitCard(selectedJob,exhibitPlan);
+    setTimeout(()=>{
+      addMsg('인쇄 버튼을 누르면 기획서를 출력할 수 있어! 🖨️<br>수고했어! 멋진 역사 큐레이터가 되길 응원할게 🧭✨');
+    },600);
+  },500);
+}
+
+/* ================================================================
+   시작
+================================================================ */
+updateSteps(0);
+step0_welcome();
+</script>
+</body>
+</html>
